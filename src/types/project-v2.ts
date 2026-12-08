@@ -11,6 +11,31 @@ export interface ProjectV2 {
     year: string;
   };
   soundpacks?: string[];
+  overview?: {
+    name: string;
+    summary: string;
+    audience: string;
+    why: string;
+    flow: { title: string; description: string }[];
+    features: { title: string; description: string }[];
+    screens: { image: string; title: string; caption: string }[];
+    buildNotes: { title: string; description: string }[];
+    ownership?: string;
+    walkthrough?: {
+      title: string;
+      image: string;
+      alt: string;
+      summary: string;
+      exampleLabel: string;
+      example: string;
+      implementation: string;
+      outcome: string;
+      imageNote?: string;
+    }[];
+    systemFlow?: { title: string; description: string }[];
+    decisions?: { title: string; problem: string; approach: string; result: string }[];
+    takeaway?: string;
+  };
   hero: {
     image: string;
     video?: string;

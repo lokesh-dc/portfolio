@@ -428,7 +428,145 @@
 					}
 				]
 			}
-		]
+		],
+		"overview": {
+			"name": "Mindrop",
+			"summary": "A personal memory app for thoughts, expenses, books, and plans. Write in your own words, let AI organise the details, and ask questions to find them later.",
+			"audience": "People who want one place for everyday notes and life admin.",
+			"why": "I wanted to save a thought without first choosing a folder or filling out a form. Mindrop makes capture simple and keeps related information connected.",
+			"flow": [
+				{
+					"title": "Write a drop",
+					"description": "“Spent ₹240 on coffee” or “Finished Atomic Habits.”"
+				},
+				{
+					"title": "Let AI organise it",
+					"description": "Amounts, categories, and related topics are extracted."
+				},
+				{
+					"title": "Find it again",
+					"description": "Ask “What did I spend this week?” and open the matching entries."
+				}
+			],
+			"features": [
+				{
+					"title": "Capture in plain language",
+					"description": "Save notes and expenses in one input. Mixed entries can be split into separate items."
+				},
+				{
+					"title": "Ask your own history",
+					"description": "Search with a question and get totals, breakdowns, and the entries behind the answer."
+				},
+				{
+					"title": "Keep related things together",
+					"description": "Connect recurring people, places, and payments. Create your own categories and subcategories."
+				},
+				{
+					"title": "See your daily picture",
+					"description": "Read daily, weekly, or monthly summaries and review your activity in reports."
+				},
+				{
+					"title": "Track plans and sleep",
+					"description": "Review planned activity, record your sleep times and quality, and follow trends."
+				},
+				{
+					"title": "Use it on your phone",
+					"description": "Sign in with Google and add the web app to your home screen."
+				}
+			],
+			"screens": [
+				{
+					"image": "/mindrop/capture.png",
+					"title": "Capture a thought",
+					"caption": "A short sentence becomes an organised entry."
+				},
+				{
+					"image": "/mindrop/digest.png",
+					"title": "Review your day",
+					"caption": "A short summary of the information you have saved."
+				}
+			],
+			"buildNotes": [
+				{
+					"title": "AI stays on the server",
+					"description": "Classification, summaries, and retrieval run server-side so API keys stay out of the browser."
+				},
+				{
+					"title": "Search understands meaning and filters",
+					"description": "Vector search and structured queries work together to match wording, dates, categories, and amounts."
+				},
+				{
+					"title": "Personal data stays scoped to its owner",
+					"description": "Supabase row-level security limits access to each user’s own entries and related information."
+				}
+			],
+			"ownership": "I designed the capture and retrieval experience, built the full-stack app, and connected AI classification, semantic search, authentication, and the underlying data model.",
+			"walkthrough": [
+				{
+					"title": "Capture without a form",
+					"image": "/mindrop/capture.png",
+					"alt": "Mindrop capture screen showing a sentence being organised into an expense",
+					"summary": "Type an expense, idea, book, or plan in one place. The classifier extracts useful fields and can split mixed input into separate entries, so you do not have to choose a category before writing.",
+					"exampleLabel": "Example input",
+					"example": "“Spent ₹50 on milk, ₹40 on bread, and ₹1,000 on a keyboard.”",
+					"implementation": "The server asks the model for structured items with summaries, categories, amounts, and entities. Related grocery items can stay together while the keyboard becomes a separate expense.",
+					"outcome": "You keep the original thought and get structured entries that can be searched and totalled later."
+				},
+				{
+					"title": "Ask a question, find the source",
+					"image": "/mindrop/how-it-works.png",
+					"alt": "Mindrop overview of capture, organisation, and retrieval",
+					"summary": "Ask about something you saved without remembering its exact wording. Questions can request a list, count, or spending total, with matching entries available behind the answer.",
+					"exampleLabel": "Example question",
+					"example": "“What did I spend on food this month?”",
+					"implementation": "The query is parsed into filters and search intent. Vector similarity and database filters run together; ranked results are merged and totals are calculated before the answer is generated.",
+					"outcome": "The response connects a natural-language question to the relevant saved information."
+				},
+				{
+					"title": "Turn entries into a daily picture",
+					"image": "/mindrop/digest.png",
+					"alt": "Mindrop digest preview summarising saved activity",
+					"summary": "Daily, weekly, and monthly digests summarise what you have logged. Related categories and recurring entities bring entries together, while reports give a more structured view of activity.",
+					"exampleLabel": "What this helps with",
+					"example": "Review spending, remember what you read, or spot the people and topics that keep appearing.",
+					"implementation": "Saved entries are grouped and aggregated before a short narrative is generated. Digests are cached by user and period rather than regenerated on every page view.",
+					"outcome": "A collection of individual drops becomes something you can review and act on."
+				}
+			],
+			"systemFlow": [
+				{
+					"title": "Capture",
+					"description": "A signed-in user submits a thought."
+				},
+				{
+					"title": "Classify & connect",
+					"description": "Server-side AI extracts items, fields, and related entities."
+				},
+				{
+					"title": "Store & index",
+					"description": "Supabase stores entries and vectors with per-user access rules."
+				},
+				{
+					"title": "Retrieve & answer",
+					"description": "Search combines meaning and filters, then builds an answer from matches."
+				}
+			],
+			"decisions": [
+				{
+					"title": "Search needs meaning and precision",
+					"problem": "Semantic search can match similar wording but miss exact date or category constraints. Database filters alone do not understand paraphrases.",
+					"approach": "Run both retrieval paths and combine their ranks, deduplicating entries before building the final response.",
+					"result": "A question can use flexible wording while still respecting structured filters."
+				},
+				{
+					"title": "Calculate first, explain second",
+					"problem": "A model-generated spending total can be wrong even when it found the right entries.",
+					"approach": "Compute sums and counts from retrieved entries before asking the model to explain the result, and validate returned entry IDs.",
+					"result": "The explanation stays tied to database results rather than asking the model to do all the arithmetic."
+				}
+			],
+			"takeaway": "The difficult part was connecting capture, organisation, and retrieval. A useful answer depends as much on the stored structure and search strategy as it does on the model."
+		}
 	},
 	"fitness-tracker": {
 		"slug": "fitness-tracker",
@@ -886,7 +1024,145 @@
 					}
 				]
 			}
-		]
+		],
+		"overview": {
+			"name": "FitTrack",
+			"summary": "A workout companion for planning sessions, logging sets, and seeing your progress. It combines rest timers, personal records, training charts, and AI-assisted plans.",
+			"audience": "People who lift weights and want a clearer training routine.",
+			"why": "I built FitTrack around what I needed between sets: quick logging, a dependable rest timer, and an easy way to see whether my training was paying off.",
+			"flow": [
+				{
+					"title": "Plan your training",
+					"description": "Build a routine or review an AI-generated plan."
+				},
+				{
+					"title": "Train and log",
+					"description": "Record weight and reps, then follow the rest timer."
+				},
+				{
+					"title": "Review your progress",
+					"description": "Check personal records, exercise trends, and consistency."
+				}
+			],
+			"features": [
+				{
+					"title": "Log while you train",
+					"description": "Record sets, reps, and weight during a live session, with volume updating as you go."
+				},
+				{
+					"title": "Rest and warm up",
+					"description": "Use per-exercise rest timers and generate warm-up sets from your working weight."
+				},
+				{
+					"title": "Catch a personal best",
+					"description": "Get a flag when you lift a heavier weight or beat your reps at the current maximum."
+				},
+				{
+					"title": "See strength and consistency",
+					"description": "Track exercise progress, training volume, and attendance through charts and a yearly heatmap."
+				},
+				{
+					"title": "Build a training plan",
+					"description": "Design a multi-week routine or review an AI-generated program before saving it."
+				},
+				{
+					"title": "Finish with a cool-down",
+					"description": "Get AI-suggested stretches for the muscles you trained, including suggested hold times."
+				}
+			],
+			"screens": [
+				{
+					"image": "/fitness-tracker/details.png",
+					"title": "Inside a workout",
+					"caption": "Log sets and follow your session as you train."
+				},
+				{
+					"image": "/fitness-tracker/progress-timeline.png",
+					"title": "Progress over time",
+					"caption": "Review exercise history and strength trends."
+				}
+			],
+			"buildNotes": [
+				{
+					"title": "One session state",
+					"description": "Shared context and hooks keep logging views and live workout statistics in sync."
+				},
+				{
+					"title": "Fast record checks",
+					"description": "A dedicated exercise-record collection avoids scanning the full workout history after every set."
+				},
+				{
+					"title": "AI plans are reviewed before saving",
+					"description": "Generated exercises are matched to the exercise library and validated against the selected schedule."
+				}
+			],
+			"ownership": "I designed the workout flow and built session logging, training plans, progress views, personal-record tracking, and the AI-assisted programming experience.",
+			"walkthrough": [
+				{
+					"title": "Train without losing your place",
+					"image": "/fitness-tracker/details.png",
+					"alt": "FitTrack live workout interface for logging sets and tracking the current session",
+					"summary": "Start a session and work through your exercises, recording weight and reps as you go. The session keeps track of completed sets and volume, while warm-up suggestions and rest timers support the time between working sets.",
+					"exampleLabel": "During a session",
+					"example": "Complete a bench-press set, log 8 reps at 45 kg, and start the rest period before the next set.",
+					"implementation": "Shared session state and a common statistics hook power the logging views. Warm-up calculations happen locally, while completed working sets are saved to workout history.",
+					"outcome": "Your session stays in one place, with less switching between a notes app, timer, and training plan."
+				},
+				{
+					"title": "See more than today’s numbers",
+					"image": "/fitness-tracker/progress-timeline.png",
+					"alt": "FitTrack exercise progress timeline showing strength trends",
+					"summary": "Exercise charts show how your top weight, estimated one-rep max, and training volume change over time. Personal-record checks flag a heavier lift or a rep improvement, and the yearly heatmap shows training consistency.",
+					"exampleLabel": "After a few weeks",
+					"example": "Compare your bench-press history across one, three, or six months and see whether your training is moving forward.",
+					"implementation": "A dedicated exercise-record collection stores current personal bests. Aggregations calculate progress views without sending every raw set to the dashboard.",
+					"outcome": "Progress is visible across sessions, rather than buried in old workout logs."
+				},
+				{
+					"title": "Make a plan you can actually follow",
+					"image": "/fitness-tracker/workoutpage-mockup.png",
+					"alt": "FitTrack workout interface showing the training experience",
+					"summary": "Create a multi-week routine or use the guided AI program generator. Select your goal, training frequency, split, and schedule, then review the proposed program before saving it. After a session, AI can suggest a targeted cool-down.",
+					"exampleLabel": "Example goal",
+					"example": "“I want a four-day strength routine that fits my weekly schedule.”",
+					"implementation": "Generated exercise names are matched to the exercise library. The output is checked against the chosen day count and schedule before being presented for review.",
+					"outcome": "AI gives you a starting program while you keep control of the plan that gets saved."
+				}
+			],
+			"systemFlow": [
+				{
+					"title": "Plan",
+					"description": "Choose a routine or review an AI-generated program."
+				},
+				{
+					"title": "Train",
+					"description": "Client-side session state tracks sets, rest, and live statistics."
+				},
+				{
+					"title": "Save",
+					"description": "Server mutations write workout logs and update exercise records."
+				},
+				{
+					"title": "Review",
+					"description": "Database aggregates supply progress charts and adherence views."
+				}
+			],
+			"decisions": [
+				{
+					"title": "Keep personal-record checks small",
+					"problem": "Checking every historical workout after each set becomes more expensive as the history grows.",
+					"approach": "Maintain an ExerciseRecords collection and update records atomically when sets are completed.",
+					"result": "A record check reads the relevant exercise record rather than scanning the full workout history."
+				},
+				{
+					"title": "Validate AI exercise names",
+					"problem": "A generated plan might call an exercise “Seated Calf Raise” while the library stores “Calf Raise (Seated)”.",
+					"approach": "Normalise names and use token-based matching, then validate the program against the requested schedule.",
+					"result": "More generated exercises resolve to usable library entries, with a review step before saving."
+				}
+			],
+			"takeaway": "Using the product in the gym made the priorities clear: logging must stay simple, progress needs to be easy to find, and AI should support a routine that the user can inspect."
+		}
 	},
 	"hooked-on-movies": {
 		"slug": "hooked-on-movies",
@@ -894,8 +1170,10 @@
 			"title": "HookedOn<br /> Movies",
 			"tagline": "A full-stack media discovery platform with SSR/ISR, a TypeScript normalization layer across TMDB's Movie & TV APIs, and sub-second TTFB via parallel server-side data fetching.",
 			"role": "Lead Full-Stack Developer",
-			"timeline": "6 weeks \u00b7 2026",
-			"platform": ["Web"],
+			"timeline": "6 weeks · 2026",
+			"platform": [
+				"Web"
+			],
 			"users": "Public",
 			"status": "live",
 			"year": "2026"
@@ -933,7 +1211,7 @@
 		],
 		"problem": {
 			"headline": "Movie discovery apps suffer from data fragmentation and slow loading.",
-			"body": "Most movie discovery apps fetch from multiple endpoints, leading to inconsistent UI states and slow loading via waterfalls. TMDB's API returns fundamentally different schemas for Movies versus TV Shows \u2014 often causing runtime errors if not handled with rigorous type safety. Users bounce before content loads, and developers drown in defensive null-checks."
+			"body": "Most movie discovery apps fetch from multiple endpoints, leading to inconsistent UI states and slow loading via waterfalls. TMDB's API returns fundamentally different schemas for Movies versus TV Shows — often causing runtime errors if not handled with rigorous type safety. Users bounce before content loads, and developers drown in defensive null-checks."
 		},
 		"solution": {
 			"headline": "A unified type system and parallel fetching architecture.",
@@ -944,10 +1222,10 @@
 			{
 				"id": "type-normalization",
 				"title": "TypeScript Data Normalization",
-				"description": "Reconciles inconsistent TMDB Movie vs TV Show field schemas into a single unified interface \u2014 eliminating runtime type errors across the entire app.",
+				"description": "Reconciles inconsistent TMDB Movie vs TV Show field schemas into a single unified interface — eliminating runtime type errors across the entire app.",
 				"image": "/hookedonmovies/feature-normalization.png",
 				"benefit": "Zero runtime type errors. One interface powers every component regardless of content type.",
-				"technicalNote": "A normalization layer sits between the TMDB API and the app. Movie and TV responses are mapped into a shared TypeScript interface at the fetch boundary. Every downstream component consumes the same shape \u2014 no conditional field access, no null guards."
+				"technicalNote": "A normalization layer sits between the TMDB API and the app. Movie and TV responses are mapped into a shared TypeScript interface at the fetch boundary. Every downstream component consumes the same shape — no conditional field access, no null guards."
 			},
 			{
 				"id": "parallel-fetching",
@@ -960,7 +1238,7 @@
 			{
 				"id": "isr-caching",
 				"title": "ISR on Detail Pages",
-				"description": "Incremental Static Regeneration keeps detail pages fresh without per-request SSR cost \u2014 ideal for high-traffic titles.",
+				"description": "Incremental Static Regeneration keeps detail pages fresh without per-request SSR cost — ideal for high-traffic titles.",
 				"image": "/hookedonmovies/feature-isr.png",
 				"benefit": "Content stays current while pages serve from edge cache. High-traffic title pages never hit the origin.",
 				"technicalNote": "Detail pages use Next.js revalidate config. The first request SSRs and caches; subsequent requests serve stale-while-revalidate. Background revalidation keeps content fresh at configurable intervals."
@@ -987,7 +1265,7 @@
 				"description": "TMDB's recommendation engine powers a visually rich 'You Might Also Like' section on every detail page.",
 				"image": "/hookedonmovies/feature-recommendations.png",
 				"benefit": "Discovery doesn't stop at one title. Users naturally fall into a browsing loop.",
-				"technicalNote": "Recommendations are fetched in parallel with the main detail data via Promise.all. The recommendation endpoint accepts the current title's ID and returns a curated list \u2014 no custom ML required."
+				"technicalNote": "Recommendations are fetched in parallel with the main detail data via Promise.all. The recommendation endpoint accepts the current title's ID and returns a curated list — no custom ML required."
 			}
 		],
 		"engineeringHighlights": [
@@ -1001,7 +1279,7 @@
 			{
 				"id": "parallel-fetch-arch",
 				"title": "Parallel Fetch Architecture",
-				"problem": "Sequential API calls for trending, cast, genres, and recommendations created visible waterfalls \u2014 users saw skeleton screens for 2-3 seconds.",
+				"problem": "Sequential API calls for trending, cast, genres, and recommendations created visible waterfalls — users saw skeleton screens for 2-3 seconds.",
 				"solution": "All independent TMDB calls dispatched via Promise.all inside Server Components. Each fetch independently try/caught to prevent one failure from blocking others.",
 				"result": "TTFB cut by 60%+. Every page paints with all data present. One failing endpoint never breaks the page."
 			},
@@ -1009,23 +1287,23 @@
 				"id": "ssr-isr-strategy",
 				"title": "SSR + ISR Caching Strategy",
 				"problem": "Trending content changes frequently, but SSR on every request was expensive and slow for high-traffic pages.",
-				"solution": "Trending pages use SSR for fresh content. Detail pages use ISR with configurable revalidation \u2014 stale-while-revalidate serves cached content while background revalidation keeps it current.",
+				"solution": "Trending pages use SSR for fresh content. Detail pages use ISR with configurable revalidation — stale-while-revalidate serves cached content while background revalidation keeps it current.",
 				"result": "Detail pages serve from edge cache in <100ms. Trending pages are always fresh. Origin server sees a fraction of the traffic."
 			},
 			{
 				"id": "seo-system",
 				"title": "Dynamic SEO System",
-				"problem": "Every page needed unique Open Graph tags, Twitter cards, and structured metadata \u2014 but content is dynamic and changes over time.",
+				"problem": "Every page needed unique Open Graph tags, Twitter cards, and structured metadata — but content is dynamic and changes over time.",
 				"solution": "Leveraged Next.js generateMetadata to produce per-page metadata dynamically. Title, description, poster image, and canonical URL all derive from the TMDB response.",
 				"result": "Every page is fully indexable with rich social previews. Google and social platforms get accurate, per-page metadata automatically."
 			}
 		],
 		"architecture": {
-			"caption": "HookedOnMovies follows a server-first Next.js architecture \u2014 data fetching happens on the server via TMDB API, and client-side interactivity is limited to UI transitions and trailer playback.",
+			"caption": "HookedOnMovies follows a server-first Next.js architecture — data fetching happens on the server via TMDB API, and client-side interactivity is limited to UI transitions and trailer playback.",
 			"layers": [
 				{
 					"label": "Next.js Server Components",
-					"description": "Every page renders on the server. Trending data, detail pages, and recommendations are all fetched inside Server Components \u2014 no client-side data fetching."
+					"description": "Every page renders on the server. Trending data, detail pages, and recommendations are all fetched inside Server Components — no client-side data fetching."
 				},
 				{
 					"label": "TMDB API Layer",
@@ -1064,13 +1342,13 @@
 				"id": "caching-freshness",
 				"challenge": "Balancing cache freshness with server cost",
 				"difficulty": "Trending content changes hourly, but SSR on every request for high-traffic pages (e.g., popular movies) was expensive and slow.",
-				"solution": "Implemented a split caching strategy: trending pages use SSR for always-fresh content. Detail pages use ISR with stale-while-revalidate \u2014 cached content serves instantly while background revalidation keeps it current.",
+				"solution": "Implemented a split caching strategy: trending pages use SSR for always-fresh content. Detail pages use ISR with stale-while-revalidate — cached content serves instantly while background revalidation keeps it current.",
 				"outcome": "Detail pages serve from edge cache in <100ms. Origin server sees a fraction of the traffic. Content never feels stale."
 			},
 			{
 				"id": "seo-at-scale",
 				"challenge": "Dynamic SEO metadata for thousands of titles",
-				"difficulty": "Every page needed unique Open Graph tags, Twitter cards, and structured data \u2014 but content is dynamic and titles change over time.",
+				"difficulty": "Every page needed unique Open Graph tags, Twitter cards, and structured data — but content is dynamic and titles change over time.",
 				"solution": "Used Next.js generateMetadata to produce per-page metadata dynamically from the TMDB response. Title, description, poster image, and canonical URL all derive from the fetched data.",
 				"outcome": "Every page is fully indexable with rich social previews. Google and social platforms get accurate, per-page metadata with zero manual intervention."
 			}
@@ -1110,12 +1388,12 @@
 		"designDecisions": [
 			{
 				"decision": "Cinematic dark theme",
-				"problem": "Movie apps need to feel immersive \u2014 light themes clash with poster artwork and break the cinematic atmosphere.",
-				"rationale": "Dark surfaces let movie posters and backdrop images pop. The UI recedes, letting the content be the hero \u2014 similar to how Netflix and Letterboxd approach it."
+				"problem": "Movie apps need to feel immersive — light themes clash with poster artwork and break the cinematic atmosphere.",
+				"rationale": "Dark surfaces let movie posters and backdrop images pop. The UI recedes, letting the content be the hero — similar to how Netflix and Letterboxd approach it."
 			},
 			{
 				"decision": "Desktop-first layout",
-				"problem": "Media discovery is a browsing-heavy experience \u2014 poster grids, detail pages, and trailers all benefit from horizontal space.",
+				"problem": "Media discovery is a browsing-heavy experience — poster grids, detail pages, and trailers all benefit from horizontal space.",
 				"rationale": "Desktop-first layout maximizes poster visibility and allows side-by-side content layouts. Mobile adapts via responsive breakpoints but the core experience is optimized for larger screens."
 			},
 			{
@@ -1125,7 +1403,7 @@
 			},
 			{
 				"decision": "Lazy trailer loading",
-				"problem": "YouTube embeds are heavy \u2014 loading them eagerly on every detail page wastes bandwidth and slows initial paint.",
+				"problem": "YouTube embeds are heavy — loading them eagerly on every detail page wastes bandwidth and slows initial paint.",
 				"rationale": "Trailers load via iframe only when the user clicks play. A static TMDB backdrop serves as the poster frame. This keeps initial page loads fast while still offering rich video content."
 			}
 		],
@@ -1170,7 +1448,7 @@
 			},
 			{
 				"title": "Streaming Availability",
-				"description": "Show which platform (Netflix, Prime, Hotstar) each title is currently available on via JustWatch API \u2014 bridging discovery to instant action.",
+				"description": "Show which platform (Netflix, Prime, Hotstar) each title is currently available on via JustWatch API — bridging discovery to instant action.",
 				"status": "exploring",
 				"icon": "play"
 			},
@@ -1188,7 +1466,7 @@
 				"rebuild": "Build the normalization layer as the very first thing. I wasted a week adding null-checks in components before realizing a single mapper solves it globally."
 			},
 			{
-				"lesson": "Promise.all is not optional \u2014 it's an architecture decision.",
+				"lesson": "Promise.all is not optional — it's an architecture decision.",
 				"whatWentWell": "Parallel fetching cut TTFB by 60%+. The page feels instant because all data arrives in one round-trip.",
 				"rebuild": "Map the dependency graph of every API call before writing any fetch code. Independent calls should always be parallel. This should be a default, not an optimization."
 			},
@@ -1266,16 +1544,148 @@
 					}
 				]
 			}
-		]
+		],
+		"overview": {
+			"name": "Hooked on Movies",
+			"summary": "A movie and TV discovery app. Explore trending titles, check cast and details, watch trailers, and follow recommendations to your next pick.",
+			"audience": "Movie and TV fans looking for something to watch.",
+			"why": "Choosing a movie often becomes a browsing session of its own. I wanted discovery, title details, and trailers together in one clear, fast experience.",
+			"flow": [
+				{
+					"title": "Explore titles",
+					"description": "Browse trending movies and TV shows."
+				},
+				{
+					"title": "Take a closer look",
+					"description": "Open a title for details, cast, and its trailer."
+				},
+				{
+					"title": "Find your next pick",
+					"description": "Follow related recommendations to keep exploring."
+				}
+			],
+			"features": [
+				{
+					"title": "Movies and TV together",
+					"description": "Browse both types of titles through a consistent interface, powered by TMDB data."
+				},
+				{
+					"title": "Useful title details",
+					"description": "Check the overview, cast, and other information before choosing what to watch."
+				},
+				{
+					"title": "Trailers on the page",
+					"description": "Play an embedded YouTube trailer directly from a title’s detail page."
+				},
+				{
+					"title": "Related recommendations",
+					"description": "Discover more titles through TMDB recommendations attached to the current movie or show."
+				}
+			],
+			"screens": [
+				{
+					"image": "/hookedonmovies/thumbnail.png",
+					"title": "Explore the catalogue",
+					"caption": "Trending titles presented as a visual browsing experience."
+				},
+				{
+					"image": "/hookedonmovies/details.png",
+					"title": "Get to know a title",
+					"caption": "Details, trailers, and recommendations in one place."
+				}
+			],
+			"buildNotes": [
+				{
+					"title": "One shape for movie and TV data",
+					"description": "A TypeScript mapping layer normalises API responses before they reach the interface."
+				},
+				{
+					"title": "Independent requests run together",
+					"description": "Cast, details, and recommendations are fetched in parallel to avoid request waterfalls."
+				},
+				{
+					"title": "Caching and page metadata",
+					"description": "Detail pages use revalidation, with title-specific metadata and social previews."
+				}
+			],
+			"ownership": "I built the discovery and title-detail interfaces, integrated TMDB and trailers, and designed the data mapping, fetching, and caching approach.",
+			"walkthrough": [
+				{
+					"title": "Start with something worth exploring",
+					"image": "/hookedonmovies/thumbnail.png",
+					"alt": "Hooked on Movies browsing screen with title artwork and discovery rows",
+					"summary": "Explore movies and TV shows through a visual catalogue of trending titles. Posters and browsing rows give you a starting point, and opening a title brings its information into one place.",
+					"exampleLabel": "A typical visit",
+					"example": "Browse a trending title, open its details, and check whether its story and cast interest you.",
+					"implementation": "TMDB responses are fetched on the server and mapped into a shared TypeScript shape, so the same interface can render both movies and TV shows.",
+					"outcome": "The browsing experience stays consistent across two different types of media."
+				},
+				{
+					"title": "Watch the trailer before deciding",
+					"image": "/hookedonmovies/feature-trailer.png",
+					"alt": "Hooked on Movies trailer feature screen",
+					"summary": "Read the overview, look through the cast, and play the trailer from the title’s detail view. You can get a feel for the title without leaving the discovery flow.",
+					"exampleLabel": "On a title page",
+					"example": "Read the premise, check the cast, then play the embedded YouTube trailer.",
+					"implementation": "The trailer embed loads when requested, while the page uses the title’s backdrop and metadata for the surrounding interface.",
+					"outcome": "The information needed to choose a title is collected in a single detail page."
+				},
+				{
+					"title": "Follow a recommendation",
+					"image": "/hookedonmovies/feature-recommendations.png",
+					"alt": "Hooked on Movies related-title recommendation screen",
+					"summary": "Related titles give you another direction when the first pick is not quite right. Recommendations come from TMDB and sit alongside the title details, making discovery a continuous browsing experience.",
+					"exampleLabel": "Keep exploring",
+					"example": "Open a recommendation from a film you like, compare its details, and watch its trailer.",
+					"implementation": "Recommendations are requested alongside the other independent title data. Detail pages use caching and revalidation to reduce repeated work.",
+					"outcome": "You can move from one promising title to another without starting over."
+				}
+			],
+			"systemFlow": [
+				{
+					"title": "Request a page",
+					"description": "Open discovery or a movie/TV detail route."
+				},
+				{
+					"title": "Fetch TMDB data",
+					"description": "Independent requests run in parallel on the server."
+				},
+				{
+					"title": "Normalise & cache",
+					"description": "Movie and TV responses share one shape; details can be revalidated."
+				},
+				{
+					"title": "Explore",
+					"description": "The client handles browsing interactions and trailer playback."
+				}
+			],
+			"decisions": [
+				{
+					"title": "Normalise data at the boundary",
+					"problem": "TMDB uses different fields for movies and shows, such as title versus name.",
+					"approach": "Convert both responses into a shared model before passing data to components.",
+					"result": "Components render a consistent shape instead of repeating movie-versus-TV checks."
+				},
+				{
+					"title": "Separate freshness from repeat work",
+					"problem": "Fetching every endpoint in sequence makes navigation wait on unnecessary dependencies.",
+					"approach": "Fetch independent data together and cache detail content with background revalidation.",
+					"result": "The page avoids sequential request waterfalls and can reuse previously fetched details."
+				}
+			],
+			"takeaway": "The discovery experience depends on the data layer. Consistent response shapes and sensible request scheduling make the interface simpler as well as faster."
+		}
 	},
 	"portfolio-redesign": {
 		"slug": "portfolio-redesign",
 		"meta": {
-			"title": "Conversational<br /> Developer Portfolio",
-			"tagline": "A command-driven portfolio built with the Next.js App Router and Framer Motion. Visitors type intent instead of hunting through links, and the site answers like a product, not a resume.",
+			"title": "Personal Portfolio",
+			"tagline": "A personal website to explore my projects, experience, and approach to building products. Browse the work, search the site, or ask the AI assistant a question.",
 			"role": "Full Stack Developer",
-			"timeline": "Ongoing \u00b7 2026",
-			"platform": ["Web"],
+			"timeline": "Ongoing · 2026",
+			"platform": [
+				"Web"
+			],
 			"users": "Recruiters & clients",
 			"status": "live",
 			"year": "2026"
@@ -1324,7 +1734,7 @@
 			{
 				"id": "command-palette",
 				"title": "Command Palette Interface",
-				"description": "Slash-command routing maps typed intent to projects, skills, and experience on demand \u2014 visitors type what they want instead of navigating a predetermined structure.",
+				"description": "Slash-command routing maps typed intent to projects, skills, and experience on demand — visitors type what they want instead of navigating a predetermined structure.",
 				"image": "/portfolio/thumbnail.png",
 				"benefit": "Visitors find exactly what they're looking for in seconds, no menu hunting required.",
 				"technicalNote": "Commands are matched client-side against a JSON-driven route table, so adding a new destination never touches the router logic."
@@ -1348,7 +1758,7 @@
 			{
 				"id": "json-content",
 				"title": "JSON-Driven Content",
-				"description": "All portfolio content \u2014 projects, experience, and education \u2014 lives in decoupled JSON files rather than inside UI components.",
+				"description": "All portfolio content — projects, experience, and education — lives in decoupled JSON files rather than inside UI components.",
 				"image": "/portfolio/detail.png",
 				"benefit": "Updating the portfolio is a content edit, never a component change.",
 				"technicalNote": "portfolio-data.json and projects-v2.json are the single source of truth, consumed by both the UI and the chat system prompt."
@@ -1358,7 +1768,7 @@
 				"title": "Server-Rendered Shell",
 				"description": "The page shell is server-rendered and statically generated, with client-side hydration layered on only where interactivity is needed.",
 				"image": "/portfolio/thumbnail.png",
-				"benefit": "Fast first paint with zero layout shift \u2014 no client-side data waterfalls.",
+				"benefit": "Fast first paint with zero layout shift — no client-side data waterfalls.",
 				"technicalNote": "App Router Server Components and static generation keep the initial HTML complete before any JavaScript runs."
 			},
 			{
@@ -1366,7 +1776,7 @@
 				"title": "Guardrailed Chat Output",
 				"description": "The AI assistant is constrained to portfolio facts, and its output is filtered at the stream so code can never be rendered.",
 				"image": "/portfolio/detail.png",
-				"benefit": "Every answer is grounded, safe, and on-brand \u2014 even when the model gets creative.",
+				"benefit": "Every answer is grounded, safe, and on-brand — even when the model gets creative.",
 				"technicalNote": "A CodeFenceFilter buffers trailing backticks across SSE chunks and strips any fenced code before it reaches the client."
 			}
 		],
@@ -1390,7 +1800,7 @@
 				"title": "JSON-Driven Content Architecture",
 				"problem": "Content edits were scattered across components, making updates risky and slow.",
 				"solution": "Moved every project, experience, and education record into structured JSON consumed by both the UI and the chat system prompt.",
-				"result": "The portfolio is now a content pipeline \u2014 updates are JSON edits that never touch components."
+				"result": "The portfolio is now a content pipeline — updates are JSON edits that never touch components."
 			},
 			{
 				"id": "server-first-shell",
@@ -1408,11 +1818,11 @@
 			}
 		],
 		"architecture": {
-			"caption": "The portfolio is server-rendered and statically generated, with interactivity \u2014 the command palette and streaming AI chat \u2014 layered on as a thin client island.",
+			"caption": "The portfolio is server-rendered and statically generated, with interactivity — the command palette and streaming AI chat — layered on as a thin client island.",
 			"layers": [
 				{
 					"label": "Server Components",
-					"description": "Pages and the shell render on the server with static generation. Content is imported directly from JSON files \u2014 no client-side data fetching."
+					"description": "Pages and the shell render on the server with static generation. Content is imported directly from JSON files — no client-side data fetching."
 				},
 				{
 					"label": "Client Interactivity",
@@ -1428,7 +1838,7 @@
 				},
 				{
 					"label": "Deployment",
-					"description": "Statically generated output served from the edge \u2014 fast everywhere, with no origin compute for page loads."
+					"description": "Statically generated output served from the edge — fast everywhere, with no origin compute for page loads."
 				}
 			]
 		},
@@ -1503,12 +1913,12 @@
 			{
 				"decision": "AI chat as the centerpiece",
 				"problem": "A static portfolio can't answer the questions recruiters actually have.",
-				"rationale": "A grounded, guardrailed assistant turns the portfolio into a product that answers questions in real time \u2014 demonstrating AI-integrated UX instead of describing it."
+				"rationale": "A grounded, guardrailed assistant turns the portfolio into a product that answers questions in real time — demonstrating AI-integrated UX instead of describing it."
 			},
 			{
 				"decision": "JSON-driven everything",
 				"problem": "Content scattered through components made every update a code change with risk.",
-				"rationale": "Single-source JSON keeps the UI, the chat prompt, and future tooling reading the same facts \u2014 one edit updates the whole site."
+				"rationale": "Single-source JSON keeps the UI, the chat prompt, and future tooling reading the same facts — one edit updates the whole site."
 			},
 			{
 				"decision": "Dark, minimal surfaces",
@@ -1559,7 +1969,7 @@
 		"lessonsLearned": [
 			{
 				"lesson": "Content decoupling is the highest-leverage architecture decision.",
-				"whatWentWell": "Every content edit is now a JSON change \u2014 the UI, the chat prompt, and the site all read the same source of truth.",
+				"whatWentWell": "Every content edit is now a JSON change — the UI, the chat prompt, and the site all read the same source of truth.",
 				"rebuild": "I'd design the data layer before any component, so the UI is always a projection of content."
 			},
 			{
@@ -1570,7 +1980,7 @@
 			{
 				"lesson": "In-memory rate limiting is enough at portfolio scale.",
 				"whatWentWell": "A sliding-window bucket protected the chat endpoint without adding any database infrastructure.",
-				"rebuild": "Only introduce Redis when real traffic proves in-memory limiting insufficient \u2014 premature infrastructure adds cost, not value."
+				"rebuild": "Only introduce Redis when real traffic proves in-memory limiting insufficient — premature infrastructure adds cost, not value."
 			}
 		],
 		"techStack": [
@@ -1632,6 +2042,128 @@
 					}
 				]
 			}
-		]
+		],
+		"overview": {
+			"name": "My portfolio",
+			"summary": "A personal website to explore my projects, experience, and approach to building products. Browse the work, search the site, or ask the AI assistant a question.",
+			"audience": "Recruiters, collaborators, and people curious about my work.",
+			"why": "I wanted visitors to understand both what I build and how I think. Clear project pages give the overview, while search and the assistant help people go deeper.",
+			"flow": [
+				{
+					"title": "Meet the person",
+					"description": "Get a quick introduction to me and my work."
+				},
+				{
+					"title": "Explore a project",
+					"description": "See its purpose, features, and product screens."
+				},
+				{
+					"title": "Ask a question",
+					"description": "Use the assistant to learn more about my experience."
+				}
+			],
+			"features": [
+				{
+					"title": "A clear project overview",
+					"description": "See what each project does, its main features, and links to the app and source."
+				},
+				{
+					"title": "Ask about my work",
+					"description": "The AI assistant answers questions using the portfolio’s project and experience information."
+				},
+				{
+					"title": "Find things with search",
+					"description": "Use the command palette to look up projects, skills, and pages, including keyboard shortcuts."
+				},
+				{
+					"title": "Read on any screen",
+					"description": "Responsive layouts, light and dark themes, and reduced-motion support keep the site adaptable."
+				}
+			],
+			"screens": [
+				{
+					"image": "/portfolio/thumbnail.png",
+					"title": "An earlier iteration",
+					"caption": "The original command-led homepage before the personal redesign."
+				},
+				{
+					"image": "/portfolio/detail.png",
+					"title": "The assistant experience",
+					"caption": "A view from the earlier version of the conversational interface."
+				}
+			],
+			"buildNotes": [
+				{
+					"title": "Server-rendered pages",
+					"description": "Project pages are generated from structured content, with client components for interactive controls."
+				},
+				{
+					"title": "Streaming answers",
+					"description": "The chat route streams responses as they arrive, with timeouts and request limits."
+				},
+				{
+					"title": "A focused content layer",
+					"description": "Project and experience data supply the site and the assistant’s context."
+				}
+			],
+			"ownership": "I designed the personal portfolio, structured the project and experience content, and built the search palette and streaming AI assistant.",
+			"walkthrough": [
+				{
+					"title": "Find the work you care about",
+					"image": "/portfolio/thumbnail.png",
+					"alt": "An earlier version of the portfolio homepage",
+					"summary": "Browse selected projects and open a detail page to see its purpose, features, and implementation. The site search also gives visitors a quick route to projects, skills, and experience.",
+					"exampleLabel": "For a recruiter",
+					"example": "Find the AI projects, inspect one in detail, and open its source or live application.",
+					"implementation": "Project data is structured in JSON and used to generate routes and searchable commands. The redesigned pages add a concise overview with deeper product and engineering sections.",
+					"outcome": "Visitors can skim first, then choose which part of a project they want to understand.",
+					"imageNote": "Screenshot from the earlier interface."
+				},
+				{
+					"title": "Ask a follow-up question",
+					"image": "/portfolio/detail.png",
+					"alt": "The AI assistant in an earlier version of the portfolio interface",
+					"summary": "Ask about my experience, projects, or skills. The assistant uses portfolio information as context and streams its reply, providing another way to explore the work alongside the normal pages.",
+					"exampleLabel": "Example question",
+					"example": "“How did you build search in Mindrop?”",
+					"implementation": "A server route sends portfolio context to the model and streams response chunks to the client. Request limits, timeouts, and output filtering handle common failure and abuse cases.",
+					"outcome": "The portfolio can respond to a visitor’s particular interests instead of relying only on a fixed page order.",
+					"imageNote": "Screenshot from the earlier interface."
+				}
+			],
+			"systemFlow": [
+				{
+					"title": "Read the content",
+					"description": "Project and experience records supply the rendered pages."
+				},
+				{
+					"title": "Browse or search",
+					"description": "Routes and the command palette lead to the relevant work."
+				},
+				{
+					"title": "Ask the assistant",
+					"description": "A server route builds the prompt from portfolio context."
+				},
+				{
+					"title": "Stream the answer",
+					"description": "The UI displays response chunks as they arrive."
+				}
+			],
+			"decisions": [
+				{
+					"title": "Keep browsing and conversation together",
+					"problem": "Some visitors want to skim projects; others arrive with a specific question.",
+					"approach": "Keep direct navigation and readable detail pages, with the assistant and search available as optional ways to explore.",
+					"result": "Visitors can choose how to learn about the work."
+				},
+				{
+					"title": "Treat streaming as a stateful process",
+					"problem": "Network chunks can split a frame or a code fence in the middle.",
+					"approach": "Buffer incomplete data, parse complete frames, and keep output-filter state across chunks.",
+					"result": "The client can display an incremental answer while handling partial responses more predictably."
+				}
+			],
+			"takeaway": "A useful portfolio needs both clarity and depth. A short introduction helps people get oriented, but concrete features and implementation decisions are what make the work understandable."
+		}
 	}
 }
