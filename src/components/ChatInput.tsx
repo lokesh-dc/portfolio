@@ -8,25 +8,32 @@ import clsx from "clsx";
 interface ChatInputProps {
   onSend: (text: string) => void;
   disabled?: boolean;
+  /** Dynamic follow-ups from the live conversation. Null = static starters. */
+  suggestions?: string[] | null;
 }
 
-export default function ChatInput({ onSend, disabled }: ChatInputProps) {
+const STARTER_OPTIONS = [
+  {
+    id: "experience",
+    label: "Tell me about your work experience.",
+  },
+  {
+    id: "projects",
+    label: "Show me your best project.",
+  },
+  {
+    id: "about",
+    label: "Tell me more about you.",
+  },
+] as const;
+
+export default function ChatInput({ onSend, disabled, suggestions }: ChatInputProps) {
   const [value, setValue] = useState("");
 
-  const options = [
-    {
-      id: "experience",
-      label: "Tell me about your work experience.",
-    },
-    {
-      id: "projects",
-      label: "Show me your best project.",
-    },
-    {
-      id: "about",
-      label: "Tell me more about you.",
-    },
-  ] as const;
+  const options =
+    suggestions && suggestions.length > 0
+      ? suggestions.map((label, i) => ({ id: `follow-up-${i}-${label}`, label }))
+      : STARTER_OPTIONS;
 
   const handleSend = () => {
     if (!value.trim() || disabled) return;

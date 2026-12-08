@@ -1,56 +1,44 @@
 {
-	"klicky": {
-		"slug": "klicky",
+	"mindrop": {
+		"slug": "mindrop",
 		"meta": {
-			"title": "Klicky \u2014 Real Keyboards,<br />Zero Hardware",
-			"tagline": "A Web Audio playground that plays real sampled mechanical keyboard clicks on every keystroke \u2014 four community soundpacks, five visual themes, one tiny hook.",
-			"role": "Creator \u00b7 Frontend Engineer",
-			"timeline": "2 weeks \u00b7 2026",
+			"title": "Mindrop — Drop a Thought.<br />Find It Again.",
+			"tagline": "One place for expenses, ideas, books, trips, and everyday thoughts. Write naturally, let AI organize the details, and ask for them when you need them.",
+			"role": "Creator & Full-Stack Engineer",
+			"timeline": "2026 · Ongoing",
 			"platform": [
-				"Web"
+				"Web",
+				"PWA"
 			],
-			"users": "4 sound packs \u00b7 5 visual themes",
+			"users": "Live · Free to start",
 			"status": "live",
 			"year": "2026"
 		},
-		"soundpacks": [
-			"Cherry MX Blue ABS",
-			"Cherry MX Blue ABS 2",
-			"EG Oreo",
-			"NK Cream"
-		],
-		"visualThemes": [
-			"Auto (follow sound)",
-			"Cherry Blue",
-			"EG Oreo",
-			"NK Cream",
-			"Purple"
-		],
 		"hero": {
-			"mockupType": "desktop",
-			"alt": "Klicky demo stage showing the Klack header, soundpack and visual theme selectors, and the 3D keyboard",
-			"image": "/klicky/thumbnail.png"
+			"mockupType": "both",
+			"alt": "Mindrop homepage hero — one-box capture demo with live classification, month totals, and recall stats",
+			"image": "/mindrop/hero.png"
 		},
 		"links": {
-			"live": "https://klicky-keyboard.vercel.app/",
-			"github": "https://github.com/lokesh-dc/Klicky"
+			"live": "https://drop-a-thought.vercel.app/",
+			"github": "https://github.com/lokesh-dc/second-brain"
 		},
 		"quickFacts": [
 			{
 				"label": "Role",
-				"value": "Creator \u00b7 Frontend Engineer"
+				"value": "Creator · Full-Stack Engineer"
 			},
 			{
 				"label": "Timeline",
-				"value": "2 weeks"
+				"value": "3 weeks"
 			},
 			{
 				"label": "Platform",
 				"value": "Web"
 			},
 			{
-				"label": "Packs",
-				"value": "5 soundpacks"
+				"label": "Stack",
+				"value": "Next.js 16 · Supabase"
 			},
 			{
 				"label": "Status",
@@ -58,269 +46,315 @@
 			}
 		],
 		"problem": {
-			"headline": "A keyboard you can't hear isn't a keyboard you can judge.",
-			"body": "You can't feel a switch's character from a spec sheet, and video reviews flatten it into whatever mic and room the creator had. The only honest way to know how a Cherry MX Blue or an NK Cream actually sounds is to hear real samples \u2014 but the tools that play them are desktop-only downloads with opaque config formats, and nothing on the web lets you try five boards before you buy one. Nobody gets to type before they commit."
+			"headline": "Capture is the bottleneck, not storage.",
+			"body": "Most life-logging tools make you choose a category, folder, or tag before you type. That friction kills the habit. Expenses live in one app, ideas in another, books in a third — and when you finally ask “what did I spend on food in April?” you’re grep-ing your own brain. Memory shouldn’t require a filing system."
 		},
 		"solution": {
-			"headline": "A browser that sounds like your dream desk.",
-			"body": "Klicky loads real mechvibes-format soundpacks \u2014 the exact config and sample files the mechanical-keyboard community already ships \u2014 decodes them with the Web Audio API, and fires the correct sample for each physical key as you type. Drop a pack into /public, add one line to a list, and it's playable. No install, no conversion, no sound card.",
-			"image": "/klicky/mockup.png"
+			"headline": "Type first. Structure later — with AI that earns its keep.",
+			"body": "Mindrop turns natural-language drops into organized entries, links recurring people and topics, and makes them searchable with plain-English questions. Categories, entities, plans, and reports give those entries a useful home. Groq handles classification and answers on the server, while Gemini embeddings and Supabase pgvector support semantic retrieval alongside structured filters.",
+			"image": "/mindrop/how-it-works.png"
 		},
 		"productHighlights": [
 			{
-				"id": "soundpack-engine",
-				"title": "Soundpack Engine",
-				"description": "Loads real mechvibes-format packs \u2014 both single-sprite and multi-file layouts \u2014 straight out of /public.",
-				"image": "/klicky/feature-soundpack.png",
-				"benefit": "Drop any community soundpack into the folder and it just works.",
-				"technicalNote": "The loader parses config.json at runtime: v1 'single' packs slice one decoded sprite by [offset, duration] per keycode, while v2 'multi' packs pre-decode every referenced file (expanding {0-4} range tokens) into a buffer cache."
+				"id": "one-box-capture",
+				"title": "One-Box Capture & Auto-Split",
+				"description": "Paste a grocery + electronics list in one line — Mindrop splits it into two expense items with per-item amounts intact.",
+				"image": "/mindrop/capture.png",
+				"benefit": "Zero friction — no categories, folders, or tags to pick before you type.",
+				"technicalNote": "Groq gpt-oss-20b is prompted to return {items[]} with category, entities, amount, tags, embedding_doc. Multi-category inputs are grouped (groceries vs electronics) with summaries like “Bought groceries: milk (50), bread (40)”. Fallback is a single misc item if the LLM fails."
 			},
 			{
-				"id": "physical-key-mapping",
-				"title": "Physical Key Mapping",
-				"description": "Maps every browser KeyboardEvent.code to the Linux evdev keycodes the pack configs use.",
-				"image": "/klicky/feature-mapping.png",
-				"benefit": "Keys sound right \u2014 backspace plays the backspace sample, not a generic click.",
-				"technicalNote": "A hand-built CODE_TO_EVDEV table covers 60+ physical keys, and evdevFor() drops anything unmapped onto the pack's generic sound instead of erroring."
+				"id": "hybrid-search",
+				"title": "Hybrid Search (Vector + Structured)",
+				"description": "Every query runs vector similarity and SQL filters in parallel, fused with Reciprocal Rank Fusion (k=60).",
+				"image": "/mindrop/why-mindrop.png",
+				"benefit": "“How much on food in April?” finds the right rows even when wording shifts.",
+				"technicalNote": "query_embedding from Gemini (3072 dims) hits match_documents_filtered RPC (cosine, threshold 0.5, top 20) in parallel with a structured Supabase query (category/time/entity filters). Results fused via RRF and sliced to 10."
 			},
 			{
-				"id": "zero-install-playback",
-				"title": "Zero-Install Playback",
-				"description": "Everything decodes and plays client-side with the Web Audio API \u2014 no audio file is ever re-fetched after load.",
-				"image": "/klicky/feature-playback.png",
-				"benefit": "Open the page, start typing, hear it immediately.",
-				"technicalNote": "Buffers are decoded once and cached; playback runs through a minimal BufferSource \u2192 GainNode chain, and a suspended AudioContext resumes on the first user gesture."
+				"id": "natural-retrieval",
+				"title": "Natural-Language Retrieval + Aggregation",
+				"description": "Ask “what did I spend this week?” and get an answer leading with the total, then the breakdown.",
+				"image": "/mindrop/how-it-works.png",
+				"benefit": "No query language to learn — sums, counts, and lists are inferred from intent.",
+				"technicalNote": "parseQuery rewrites the question + extracts category/time/entity/aggregation. generateRetrievalAnswer precomputes sum/count from fused entries, then prompts Groq for a 3-sentence answer with {answer, entry_ids[], type}. Valid IDs are intersected with fused results; fallback renders the precomputed total."
 			},
 			{
-				"id": "global-listening-hook",
-				"title": "Global Listening Hook",
-				"description": "A single useKeyboardSound() hook attaches to window and plays on every keydown \u2014 with key-repeat filtered out.",
-				"image": "/klicky/feature-hook.png",
-				"benefit": "Any page can add real keyboard sounds with four lines of code.",
-				"technicalNote": "The hook exposes playCode(code, phase) and playClick(), supports per-pack volume, and offers an opt-in playOnKeyUp mode for quieter release samples when the pack defines them."
+				"id": "digest-narrative",
+				"title": "Digest — Today / Week / Month",
+				"description": "A warm, 2–3 sentence narrative summarizing what you did, spent, and who kept appearing — refreshed every 24h.",
+				"image": "/mindrop/digest.png",
+				"benefit": "Your period at a glance, without opening a chart.",
+				"technicalNote": "aggregateData groups by category, sums expenses, finds biggest expense and top entity from entry_entities. Narrative is generated via Groq and upserted to digests(user_id,period) with a <24h freshness check; forceRegenerate bypasses cache."
 			},
 			{
-				"id": "live-3d-keyboard",
-				"title": "3D Keyboard Visualizer",
-				"description": "A fully animated QWERTY board with real keycaps \u2014 each press lights the key and sends a light wave across the board.",
-				"image": "/klicky/feature-visualizer.png",
-				"benefit": "See exactly which physical key fired, with a satisfying ripple that makes the sound feel tactile.",
-				"technicalNote": "The board renders as modular rows of 3D keys (top face, edge, front), each carrying per-key CSS custom properties. A press animates key translateY, then injects a radial 'wave' burst whose RGB color the user can pick."
+				"id": "entity-graph",
+				"title": "Connected Entities & Categories",
+				"description": "Keep related drops together across people, books, places, and recurring payments. Add your own categories and subcategories as your system grows.",
+				"image": "/mindrop/features.png",
+				"benefit": "Find related entries without remembering exactly how you phrased them.",
+				"technicalNote": "Entity links connect entries to recurring subjects. Similar-entity suggestions during capture help users reuse existing names, while category and entity detail pages bring the linked entries together."
 			},
 			{
-				"id": "typing-test",
-				"title": "Typing Test & Live Stats",
-				"description": "Type the pangram and watch live WPM and progress as you go, while the board lights up underneath.",
-				"image": "/klicky/feature-typing.png",
-				"benefit": "It doubles as a typing tester \u2014 progress and speed update in real time.",
-				"technicalNote": "A hidden focusable area captures keystrokes, maps them against the pangram, and recomputes WPM and a percentage from elapsed time and correct characters."
+				"id": "frictionless-retrieval-ui",
+				"title": "A Daily Companion, on Any Screen",
+				"description": "Sign in with Google, browse your drops by day, and add Mindrop to your home screen for easy access.",
+				"image": "/mindrop/mobile-hero.png",
+				"benefit": "A familiar place to capture a thought from desktop or phone.",
+				"technicalNote": "Google authentication uses Supabase Auth. Server-rendered initial entries feed the interactive timeline; Framer Motion respects reduced-motion preferences."
+			},
+			{
+				"id": "plans-reports",
+				"title": "Plans & Reports",
+				"description": "Turn intentions into plans, then review activity and progress with calendar views and reports.",
+				"image": "",
+				"benefit": "Connect what you planned with what you actually logged.",
+				"technicalNote": "Plans and reports give structured views over everyday entries, alongside the free-form capture and retrieval flow."
+			},
+			{
+				"id": "sleep-tracking",
+				"title": "Sleep Tracking",
+				"description": "Log when you slept and how it felt, then review your sleep scores over a week or month.",
+				"image": "",
+				"benefit": "Keep sleep alongside the rest of your daily life.",
+				"technicalNote": "A time-range slider captures the overnight sleep window, while editable times and a quality score keep the entry easy to adjust."
 			}
 		],
 		"engineeringHighlights": [
 			{
-				"id": "dual-format-loader",
-				"title": "Dual-Format Loader",
-				"problem": "Mechvibes community packs ship in two incompatible layouts \u2014 a single sprite file with per-key offsets, or a folder of per-key files with range tokens.",
-				"solution": "One loader parses both: v1 slices a decoded sprite by [offset, duration], v2 pre-decodes every referenced file, expanding {0-4} range tokens at decode time.",
-				"result": "Both formats flow through the same playForCode() path, so adding a pack never requires format-specific code."
+				"id": "server-only-ai",
+				"title": "Server-Only Groq + Gemini (No Keys to Browser)",
+				"problem": "Shipping Groq/Gemini keys to the browser would expose secrets and bloat the bundle — all inference must stay server-side.",
+				"solution": "Moved every AI call behind server actions (actions/entries.ts, actions/search.ts, actions/digest.ts) with server-only imports. Keys live only in .env.local and never ship.",
+				"result": "Zero API keys in the browser bundle; prompts stay centralized on the server while the attack surface shrinks."
 			},
 			{
-				"id": "buffer-cache",
-				"title": "Buffer Cache Instead of Re-fetch",
-				"problem": "Replaying a key would otherwise refetch and re-decode the file on every keystroke.",
-				"solution": "Every unique file a pack references is fetched and decoded once during load() and stored in a Map keyed by filename.",
-				"result": "After the initial load, playback never touches the network \u2014 every key is an in-memory buffer."
+				"id": "hybrid-rrf",
+				"title": "Hybrid Search with Reciprocal Rank Fusion",
+				"problem": "Vector search alone misses precise filters (April, “food”), structured search alone misses semantics (chai ≈ tea). Either path alone hallucinates or narrows too much.",
+				"solution": "Run both in Promise.all: match_documents_filtered (cosine >0.5, limit 20) + structured entries query (ilike category, gte/lte timestamp, entity ilike). Fuse with RRF K=60, sort, slice 10.",
+				"result": "Recall beats either path alone; one failing path never blocks the other — each branch is independently try/caught."
 			},
 			{
-				"id": "key-repeat-filter",
-				"title": "Key-Repeat Filtering",
-				"problem": "Holding a key fires dozens of keydown events per second, which sounds like machine-gun static.",
-				"solution": "The global listener drops any event where e.repeat is set, and keyup playback is opt-in via playOnKeyUp.",
-				"result": "Fast typists and hold-to-repeat both sound clean instead of stuttering."
+				"id": "embedding-pipeline",
+				"title": "3072-d Gemini Embedding Pipeline",
+				"problem": "Embedding dims must exactly match pgvector column, and every entry needs tags + embedding_doc for hybrid retrieval.",
+				"solution": "Classifier emits embedding_doc as “[category] amount currency | items | date\\nSummary: ...\\nTags: ...” — same string stored in entries.embedding_doc and embedded via gemini-embedding-2 (3072 dims) into entries.embedding vector(3072).",
+				"result": "Vector hits are explainable: the doc string doubles as structured filter text and vector text, keeping the two retrieval paths aligned."
 			},
 			{
-				"id": "gesture-aware-audio",
-				"title": "Gesture-Aware AudioContext",
-				"problem": "Browsers block AudioContext until a user gesture, so the very first keypress can arrive silent.",
-				"solution": "playCode() resumes a suspended context on demand, and the demo wires sound to mousedown as well as keydown.",
-				"result": "The first interaction always produces sound, in every modern browser."
+				"id": "rpc-filter",
+				"title": "match_documents_filtered RPC + RLS",
+				"problem": "Original migrations omitted tags, embedding_doc, digests, and the filtered RPC — hybridSearch had no server-side filter.",
+				"solution": "Consolidated supabase/migrations/0001_full_schema.sql with entries.tags, entries.embedding_doc, digests table, and CREATE OR REPLACE match_documents_filtered returning category_* + entities jsonb aggregated via jsonb_agg. RLS enable + per-user policies on all tables.",
+				"result": "One RPC serves vector + structured filters atomically; RLS guarantees users only see their own entries/entities/digests."
+			},
+			{
+				"id": "proxy-auth-gate",
+				"title": "Proxy Auth Gate (Next 16) With Onboarding State Machine",
+				"problem": "Auth needs to enforce a clear state machine: onboarding → login → setup → app, with an onboarding_complete cookie and Supabase session cookies.",
+				"solution": "proxy.ts (Next 16 rename of middleware) checks Supabase session + onboarding_complete cookie + user_profiles.setup_complete, redirecting to the correct segment.",
+				"result": "No flash of wrong screen; onboarding animation (animated circle + word-staggered motion) gives a polished first-run feel on the web."
 			}
 		],
 		"architecture": {
-			"caption": "Klicky is a deliberately small stack: a React hook that owns global input, a loader class that understands community soundpack formats, and the Web Audio API doing the rest.",
+			"caption": "Capture is server-first: the browser posts raw text, the server classifies, embeds, and links — retrieval fuses vector and SQL before any LLM sees the result.",
 			"layers": [
 				{
-					"label": "Hook layer",
-					"description": "useKeyboardSound() attaches global keydown/keyup listeners and exposes playCode(), playClick(), isReady and error. Volume, enabled and playOnKeyUp are plain options."
+					"label": "Input Bar → Server Action",
+					"description": "EntrySheet/InputBar posts raw_text to actions/entries.ts logEntry(). createClient() validates session, classifyAndSave() runs."
 				},
 				{
-					"label": "SoundPack class",
-					"description": "load() fetches config.json, decodes audio and caches buffers. playForCode()/playForKeycode() route a key event to the correct sample \u2014 sprite slice or individual file."
+					"label": "Groq Classifier (gpt-oss-20b)",
+					"description": "Prompts for {items[]} with category/entities/amount/tags/embedding_doc. Splits multi-fact inputs; fallback is misc with raw_text."
 				},
 				{
-					"label": "Keycode mapping",
-					"description": "A CODE_TO_EVDEV table translates browser KeyboardEvent.code into the numeric Linux evdev keycodes mechvibes configs expect."
+					"label": "Gemini Embeddings → pgvector",
+					"description": "generateEmbedding() calls gemini-embedding-2 (3072 dims); vectors stored in entries.embedding vector(3072) alongside tags + embedding_doc."
 				},
 				{
-					"label": "Web Audio API",
-					"description": "Decoded AudioBuffers play through a BufferSource \u2192 GainNode \u2192 destination chain for sample-accurate, low-latency playback at a per-pack volume."
+					"label": "Supabase + RPC Layer",
+					"description": "Tables: entries, categories, entities, entry_entities, user_profiles, digests. RPC match_documents_filtered does cosine search with category/time/entity filters and returns entities jsonb."
 				},
 				{
-					"label": "Static packs",
-					"description": "Soundpacks live under /public as plain config + audio files, so adding a pack is a drop-in operation with zero build steps."
+					"label": "Hybrid RRF + Retrieval",
+					"description": "hybridSearch fuses vector + structured arrays via 1/(K+rank+1), K=60. generateRetrievalAnswer precomputes sum/count, then prompts Groq for a grounded 3-sentence answer."
+				},
+				{
+					"label": "Proxy Auth + RLS",
+					"description": "proxy.ts gates onboarding/login/setup/app; RLS policies enforce auth.uid() = user_id on every table. Digests cached 24h via upsert on (user_id,period)."
 				}
 			]
 		},
 		"technicalChallenges": [
 			{
-				"id": "keycode-mapping",
-				"challenge": "Mapping browser keys to evdev keycodes",
-				"difficulty": "Browser KeyboardEvent.code strings (KeyA, ArrowUp, NumpadEnter) don't match the numeric keycodes mechvibes configs use \u2014 and a wrong mapping plays the neighbour key's sample for a physical key.",
-				"solution": "Hand-built a CODE_TO_EVDEV table covering every common physical key, cross-checked against Linux input-event-codes.h.",
-				"outcome": "Each physical key triggers its own sample; anything unmapped falls back to the pack's generic sound."
+				"id": "multi-fact-split",
+				"challenge": "Splitting one line into multiple structured items without losing per-item cost",
+				"difficulty": "Users paste “spent 50 on milk, 40 on bread, 1000 on keyboard” — a naive classifier lumps it into one expense with a single amount, destroying granularity.",
+				"solution": "Prompt demands logical grouping: different categories or different expense types become separate items, each with its own summary listing item names + individual costs and amount = group total. embedding_doc carries the same grouping so vector and SQL agree.",
+				"outcome": "Groceries (90) and electronics (1300) become two entries; search “milk” hits only the grocery item, and sums remain accurate per tag."
 			},
 			{
-				"id": "sprite-slicing",
-				"challenge": "Playing a sliced sprite with exact timing",
-				"difficulty": "V1 packs define keys as [offset, duration] slices inside a single sound file \u2014 a misread offset clips a note or plays the wrong key's sample.",
-				"solution": "The sprite is decoded once, and each press plays a BufferSource window (start at offset, stop at duration) straight from the cached buffer.",
-				"outcome": "Per-key timbre is exact with zero additional file loads."
+				"id": "rrf-fusion-tuning",
+				"challenge": "Fusing two ranked lists that disagree on relevance without double-counting",
+				"difficulty": "Vector top-3 may miss an exact time match that SQL ranks #1; naive interleaving duplicates entries or overweights one signal.",
+				"solution": "RRF: score = Σ 1/(K+rank+1) per list, K=60. Entries deduped in a Map, scored from both lists, sorted, sliced to 10. Each list capped at 20, threshold 0.5 for vectors, and structured branch entity-filtered post-fetch.",
+				"outcome": "Queries like “books this week” surface correctly even when the embedding paraphrases “reading” and the SQL clamps week bounds — neither list dominates."
 			},
 			{
-				"id": "latency",
-				"challenge": "Latency that feels instant",
-				"difficulty": "Keyboard sounds feel wrong if playback lags the keypress by more than a few milliseconds.",
-				"solution": "Everything runs on pre-decoded AudioBuffers through a minimal source \u2192 gain chain with no scheduling or effects, and loading happens up front.",
-				"outcome": "Playback lands sample-accurate on the keydown event, indistinguishable from a real switch."
+				"id": "time-entity-resolution",
+				"challenge": "Grounding “this week”, “April”, or “Kafka” to real filters before retrieval",
+				"difficulty": "LLM time ranges drift (Monday vs Sunday start, IST vs UTC), and entity names vary (“Third Wave” vs “Third Wave Coffee”).",
+				"solution": "parseQuery prompts Groq for {intent, rewritten_query, category_filter, time_filter{range,from,to}, entity_filter, aggregation} + local resolveTimeFilter() converts relative ranges (today/yesterday/this_week/last_week/this_month/last_month) to ISO via Monday-start week math. Entity/category matches are ILIKE %name% on the server.",
+				"outcome": "Natural language like “what did I spend this week” rewrites to “expenses and money spent” with exact from/to ISO, so match_documents_filtered filters by timestamp without LLM date math errors."
+			},
+			{
+				"id": "embedding-dim-alignment",
+				"challenge": "Keeping Gemini dims and Postgres vector dims in lockstep",
+				"difficulty": "A mismatch (e.g., 768 vs 3072) breaks every insert and every RPC. The original schema file omitted the column entirely.",
+				"solution": "Created 0001_full_schema.sql with entries.embedding vector(3072) + tags text[] + embedding_doc text, and documented gemini-embedding-2 = 3072 in code. RPC signature pins vector(3072) and uses ivfflat guidance only after data exists.",
+				"outcome": "Inserts and similarity search share a single truth; no silent truncation or dimension error at runtime."
 			}
 		],
 		"performance": [
 			{
-				"metric": "Sound Packs",
-				"value": "5",
-				"sublabel": "Mechvibes community format"
+				"metric": "Embedding Dim",
+				"value": "3072",
+				"sublabel": "gemini-embedding-2 ↔ vector(3072)"
 			},
 			{
-				"metric": "Mapped Keys",
-				"value": "60+",
-				"sublabel": "evdev keycodes"
+				"metric": "RRF K",
+				"value": "60",
+				"sublabel": "Reciprocal Rank Fusion constant"
 			},
 			{
-				"metric": "Config Formats",
-				"value": "2",
-				"sublabel": "Sprite + multi-file"
+				"metric": "Match Threshold",
+				"value": "0.5",
+				"sublabel": "Cosine similarity filter"
 			},
 			{
-				"metric": "Post-load Fetches",
-				"value": "0",
-				"sublabel": "Everything cached"
+				"metric": "Top K per Path",
+				"value": "20 → 10",
+				"sublabel": "20 each, fused to 10"
 			},
 			{
-				"metric": "Per-Key Path",
-				"value": "1 node",
-				"sublabel": "BufferSource \u2192 GainNode"
+				"metric": "Categories",
+				"value": "8",
+				"sublabel": "expense/read/travel/idea/…"
 			},
 			{
-				"metric": "Key-Repeat",
-				"value": "Filtered",
-				"sublabel": "e.repeat dropped"
+				"metric": "Digest Cache",
+				"value": "24h",
+				"sublabel": "upsert on (user_id,period)"
 			}
 		],
 		"designDecisions": [
 			{
-				"decision": "A near-black stage",
-				"problem": "Soundpack samples are mixed to sit on dark, focused surfaces \u2014 a busy background makes clicks feel disconnected.",
-				"rationale": "The demo renders on a deep slate stage so the audio is the entire focus, and the glowing accent on the active pack reads instantly."
+				"decision": "Paper & ink, not glass & neon",
+				"problem": "A second brain should feel like paper you keep reaching for, not a dashboard you tolerate.",
+				"rationale": "Mindrop tokens paper #faf9f7 + ink #1a1a1a + brand #7F77DD borrow from journals, not dashboards. DM Serif Display for headings, DM Sans for body, hairline #f1f5f9 and line #e2e8f0 keep chrome quiet so entries read."
 			},
 			{
-				"decision": "One switch, one dial, one big key",
-				"problem": "A sound tool shouldn't present a control panel \u2014 the whole point is to just type.",
-				"rationale": "UI is limited to an on/off toggle, a volume slider, and a giant SPACE test pad. Every other decision was made for you."
+				"decision": "Server renders, client animates",
+				"problem": "Client-side fetching would show skeletons on every tab; eager animation hurts reduced-motion users.",
+				"rationale": "Home/search are force-dynamic server components (loadEntries on the server, props to EntriesFeed). Framer Motion only handles entrance + onboarding word-stagger, gated by useReducedMotion."
 			},
 			{
-				"decision": "Show the integration code",
-				"problem": "Most demos are dead ends \u2014 you try them and can't reuse the work.",
-				"rationale": "The page ends with a copy-ready snippet, because the real output of this project is a reusable hook, not a toy."
+				"decision": "Prompt contracts versioned in code",
+				"problem": "Prompts can drift when duplicated across features, making evaluation non-deterministic.",
+				"rationale": "Prompts live in lib/ai/* as versioned contracts. Hybrid search + retrieval can be evaluated deterministically across builds without duplication."
 			},
 			{
-				"decision": "Visuals that reflect the sound",
-				"problem": "A sound demo still needs something to look at, and static keys feel disconnected from the audio.",
-				"rationale": "The board ships five visual themes \u2014 Auto (follows the chosen pack), Cherry Blue, EG Oreo, NK Cream and Purple \u2014 kept independent of the sound profile, plus a wave-color picker so the light ripple can match any theme."
+				"decision": "Digests as narratives, not charts",
+				"problem": "A personal summary shouldn’t feel like an expense report.",
+				"rationale": "Raw counts + top entity + biggest expense are fed to Groq with a warm-friend prompt: 2–3 sentences, no bullets, no markdown — a friend recapping your week, not a chart."
 			}
 		],
 		"gallery": [
 			{
-				"url": "/klicky/thumbnail.png",
-				"alt": "The full Klicky stage \u2014 header controls, typing area and the 3D keyboard",
+				"url": "/mindrop/capture.png",
+				"alt": "Capture demo close-up — “spent 80 on chai” becomes a typed expense with amount and tags",
 				"type": "screenshot",
 				"device": "desktop"
 			},
 			{
-				"url": "/klicky/mobile.png",
-				"alt": "The whole demo on a narrow mobile screen",
+				"url": "/mindrop/features.png",
+				"alt": "Six capabilities, one flow — the live feature grid on the homepage",
+				"type": "screenshot",
+				"device": "desktop"
+			},
+			{
+				"url": "/mindrop/problems.png",
+				"alt": "The problem framing — memory vs system, in four cards",
+				"type": "screenshot",
+				"device": "desktop"
+			},
+			{
+				"url": "/mindrop/digest.png",
+				"alt": "Weekly digest teaser — your period narrated back in two warm sentences",
+				"type": "screenshot",
+				"device": "desktop"
+			},
+			{
+				"url": "/mindrop/why-mindrop.png",
+				"alt": "Why Mindrop — Notes vs Sheets vs Mindrop on capture, organizing, and recall",
+				"type": "screenshot",
+				"device": "desktop"
+			},
+			{
+				"url": "/mindrop/mobile-hero.png",
+				"alt": "Mobile hero — the same one-box flow on a phone",
 				"type": "screenshot",
 				"device": "phone"
-			},
-			{
-				"url": "/klicky/top.png",
-				"alt": "Klack header with the soundpack, visual theme and wave-color controls",
-				"type": "screenshot",
-				"device": "desktop"
-			},
-			{
-				"url": "/klicky/mid.png",
-				"alt": "The 3D QWERTY board with per-key keycaps and light ripple",
-				"type": "screenshot",
-				"device": "desktop"
-			},
-			{
-				"url": "/klicky/bottom.png",
-				"alt": "Live typing state \u2014 pangram highlight, WPM, progress and lit keys",
-				"type": "screenshot",
-				"device": "desktop"
-			},
-			{
-				"url": "/klicky/full.png",
-				"alt": "The complete Klicky page in one shot",
-				"type": "screenshot",
-				"device": "desktop"
 			}
 		],
 		"roadmap": [
 			{
-				"title": "Key-up samples by default",
-				"description": "Map and play release samples for packs that define soundup, so switches feel genuinely mechanical in both directions.",
+				"title": "Live on Vercel",
+				"description": "Google sign-in and the capture, classify, search, and insights flow are deployed on Vercel.",
+				"status": "shipped",
+				"icon": "sparkles"
+			},
+			{
+				"title": "Categories + entity index",
+				"description": "The categories grid, entity detail pages, and linked entries shipped — the placeholder tab is gone.",
+				"status": "shipped",
+				"icon": "sparkles"
+			},
+			{
+				"title": "Faster capture & navigation",
+				"description": "Reduce startup and save latency, and make pending saves and failures clear so daily capture feels dependable.",
 				"status": "planned",
 				"icon": "sparkles"
 			},
 			{
-				"title": "Shareable pack presets",
-				"description": "URL params like ?pack=nk-cream&volume=0.6 so a specific keyboard feel can be shared as a link.",
-				"status": "exploring",
+				"title": "Seeded public demo",
+				"description": "The live site tells the story; next is a no-signup demo with seeded entries so anyone can try Ask Mind without a Supabase account.",
+				"status": "planned",
 				"icon": "message-square"
 			},
 			{
-				"title": "In-browser pack uploader",
-				"description": "Drag a mechvibes pack folder straight into the browser and hear it instantly \u2014 no code changes.",
+				"title": "Offline queue (PWA)",
+				"description": "Queue raw_text locally when offline and flush via classifyAndSave when back online — the habit shouldn’t break on bad signal.",
 				"status": "exploring",
 				"icon": "wifi-off"
 			}
 		],
 		"lessonsLearned": [
 			{
-				"lesson": "The format is the feature.",
-				"whatWentWell": "Supporting mechvibes' config format directly meant thousands of existing community packs work without conversion.",
-				"rebuild": "I'd design the loader against a community format first instead of inventing my own."
+				"lesson": "The schema is the missing feature.",
+				"whatWentWell": "Consolidating 0001_full_schema.sql with tags, embedding_doc, digests, and match_documents_filtered unblocked the entire hybrid path in one migration.",
+				"rebuild": "Ship the schema as the first PR. Everything else — classifier prompts, RRF, digests — waited on those columns."
 			},
 			{
-				"lesson": "Audio setups fail loudly.",
-				"whatWentWell": "Surfacing loading state and errors meant a broken pack told you so instead of silently doing nothing.",
-				"rebuild": "I'd add a Web Audio capability check even earlier so unsupported browsers get a friendly message."
+				"lesson": "Server-only AI is a posture, not a flag.",
+				"whatWentWell": "Moving Groq/Gemini behind server-only actions removed keys from the bundle and made the proxy auth gate the single choke point.",
+				"rebuild": "Mark every AI module server-only from day one; never let a client import leak a key — lint for it."
 			},
 			{
-				"lesson": "Latency is an architecture choice.",
-				"whatWentWell": "Deciding to decode everything up front kept the per-key cost to a single gain node.",
-				"rebuild": "I'd profile larger multi-file packs to push initial load time down further."
+				"lesson": "RRF forgives imperfect ranking.",
+				"whatWentWell": "Neither vector nor SQL had to be perfect; fusion made the top-10 feel right while each path stayed simple.",
+				"rebuild": "Start with RRF early — don’t over-tune embeddings or SQL; let fusion cover you and iterate on prompts instead."
 			}
 		],
 		"techStack": [
@@ -339,29 +373,58 @@
 				]
 			},
 			{
-				"category": "Audio",
+				"category": "AI",
 				"items": [
 					{
-						"name": "Web Audio API"
-					}
-				]
-			},
-			{
-				"category": "Source",
-				"items": [
-					{
-						"name": "MechVibes packs"
-					}
-				]
-			},
-			{
-				"category": "Tooling",
-				"items": [
-					{
-						"name": "ESLint"
+						"name": "Groq gpt-oss-20b"
 					},
 					{
-						"name": "Playwright"
+						"name": "Gemini Embedding 3072"
+					},
+					{
+						"name": "Framer Motion"
+					}
+				]
+			},
+			{
+				"category": "Data",
+				"items": [
+					{
+						"name": "Supabase"
+					},
+					{
+						"name": "pgvector"
+					},
+					{
+						"name": "Postgres RLS"
+					}
+				]
+			},
+			{
+				"category": "UI",
+				"items": [
+					{
+						"name": "Tailwind v4"
+					},
+					{
+						"name": "DM Serif / DM Sans"
+					},
+					{
+						"name": "Vaul"
+					},
+					{
+						"name": "Sonner"
+					}
+				]
+			},
+			{
+				"category": "Infra",
+				"items": [
+					{
+						"name": "Vercel"
+					},
+					{
+						"name": "Supabase Auth"
 					}
 				]
 			}
@@ -370,10 +433,10 @@
 	"fitness-tracker": {
 		"slug": "fitness-tracker",
 		"meta": {
-			"title": "Fitness That<br /> Understands You",
-			"tagline": "A workout companion built for the gym floor, not the couch. Log your sets, track your PRs, and train with AI-built programs \u2014 all in under three taps.",
+			"title": "FitTrack — Built for<br />the Next Rep",
+			"tagline": "From your first warm-up to your next personal record. A mobile-first workout companion with live logging, training plans, progress charts, and AI-assisted programming.",
 			"role": "Lead Software Engineer",
-			"timeline": "8 weeks \u00b7 2026",
+			"timeline": "8 weeks · 2026",
 			"platform": [
 				"PWA",
 				"Web"
@@ -402,7 +465,7 @@
 			},
 			{
 				"label": "Platform",
-				"value": "PWA \u00b7 Web"
+				"value": "PWA · Web"
 			},
 			{
 				"label": "Users",
@@ -419,7 +482,7 @@
 		},
 		"solution": {
 			"headline": "A lifter-first experience, from setup to cooldown.",
-			"body": "FitTrack strips away everything a lifter doesn't need and optimizes every interaction for the gym environment \u2014 one hand, between sets, sometimes with weak signal. It offers three distinct logging modes, timers that keep running even if you switch apps, instant PR detection with zero database scans, and a warm-up generator that never touches the server. It's the tool I wish had existed when I first started lifting.",
+			"body": "FitTrack brings live workout logging, rest timers, personal records, and multi-week plans into one mobile-first PWA. Shared session state keeps the logging modes consistent, a dedicated records collection avoids repeatedly scanning workout history, and warm-up sets are calculated locally. AI-generated programs can be reviewed before saving. Offline workout syncing remains on the roadmap.",
 			"image": "/fitness-tracker/hero-mobile.png"
 		},
 		"productHighlights": [
@@ -428,7 +491,7 @@
 				"title": "Live Workout Mode",
 				"description": "Start a session, log your sets, and watch your volume build in real time.",
 				"image": "/fitness-tracker/details.png",
-				"benefit": "Never break your rhythm \u2014 log a set in two taps, right during your rest period.",
+				"benefit": "Never break your rhythm — log a set in two taps, right during your rest period.",
 				"technicalNote": "All three logging modes share a single useSessionStats hook, which derives volume, set count, and estimated time remaining from one unified state machine."
 			},
 			{
@@ -442,10 +505,10 @@
 			{
 				"id": "pr-detection",
 				"title": "PR Detection Engine",
-				"description": "Automatically flags a new personal record \u2014 either a heavier weight or more reps at your current max \u2014 the instant you complete a set.",
-				"image": "/fitness-tracker/details.png",
-				"benefit": "Get instant feedback \u2014 no need to remember your old max.",
-				"technicalNote": "Achieves O(1) lookups through a materialized ExerciseRecords collection. Atomic $max / $set operators guarantee read-after-write consistency."
+				"description": "Automatically flags a new personal record — either a heavier weight or more reps at your current max — the instant you complete a set.",
+				"image": "",
+				"benefit": "Get instant feedback — no need to remember your old max.",
+				"technicalNote": "Reads the current PR from a dedicated ExerciseRecords collection. Atomic $max and $set updates maintain exercise records as sets are logged."
 			},
 			{
 				"id": "progress-charts",
@@ -460,39 +523,39 @@
 				"title": "Consistency Heatmap",
 				"description": "A GitHub-style grid spanning 52 weeks, showing every training day at a glance.",
 				"image": "/fitness-tracker/volume-set.png",
-				"benefit": "One glance tells you whether you're showing up \u2014 and streaks keep you motivated to continue.",
+				"benefit": "One glance tells you whether you're showing up — and streaks keep you motivated to continue.",
 				"technicalNote": "The grid is computed server-side from WorkoutLog timestamps, with sticky day labels and scrollIntoView behavior to jump straight to the current week."
 			},
 			{
 				"id": "warmup-generator",
 				"title": "Warm-up Set Generator",
 				"description": "Enter your working weight and get a rep- and percentage-based warm-up scheme in a single tap.",
-				"image": "/fitness-tracker/details.png",
-				"benefit": "Never skip a warm-up again \u2014 it's one tap instead of a mental calculation.",
+				"image": "",
+				"benefit": "Never skip a warm-up again — it's one tap instead of a mental calculation.",
 				"technicalNote": "Runs entirely client-side with zero database calls. The WarmupSet type is excluded from all write operations at the type level, so it can never be saved by mistake."
 			},
 			{
 				"id": "workout-plans",
 				"title": "Plan Designer & Adherence",
 				"description": "Design multi-week training plans and track how consistently you actually follow them.",
-				"image": "/fitness-tracker/details.png",
+				"image": "",
 				"benefit": "Follow a real program instead of guessing, and see exactly how consistently you're executing it.",
 				"technicalNote": "Plans are matched to completed sessions by date rather than a foreign key. Adherence is calculated as completed sessions divided by scheduled sessions per week."
 			},
 			{
 				"id": "ai-program-generator",
 				"title": "AI Program Generator",
-				"description": "Answer a five-step guided form \u2014 goal, frequency, split, drag-and-drop day assignment, duration \u2014 and get a full periodized plan back, every exercise pre-matched to the library and reviewed before saving.",
-				"image": "/fitness-tracker/details.png",
+				"description": "Answer a five-step guided form — goal, frequency, split, drag-and-drop day assignment, duration — and get a full periodized plan back, every exercise pre-matched to the library and reviewed before saving.",
+				"image": "",
 				"benefit": "Turn 'I want to train strength four days a week' into a complete, consistent plan in under a minute.",
-				"technicalNote": "The LLM (Groq) returns tagged plain-text lines that a parser reconstructs into days, re-ordered to the user's chosen schedule and validated (day count, muscle tags) before it's ever shown. A fuzzy token matcher maps AI exercise names to library exercises \u2014 tolerant of word order ('Seated Calf Raise' vs 'Calf Raise (Seated)'), typos, and equipment prefixes \u2014 and one-session-per-day vs stacked days is enforced by comparing session count to training days."
+				"technicalNote": "The LLM (Groq) returns tagged plain-text lines that a parser reconstructs into days, re-ordered to the user's chosen schedule and validated (day count, muscle tags) before it's ever shown. A fuzzy token matcher maps AI exercise names to library exercises — tolerant of word order ('Seated Calf Raise' vs 'Calf Raise (Seated)'), typos, and equipment prefixes — and one-session-per-day vs stacked days is enforced by comparing session count to training days."
 			},
 			{
 				"id": "ai-cooldown-guide",
 				"title": "AI Cool-Down Guide",
-				"description": "Right after you finish a session, an AI suggests 3\u20135 cool-down stretches for the muscles you actually trained, each with a hold time to aim for.",
-				"image": "/fitness-tracker/details.png",
-				"benefit": "End every workout with a warm-down that targets what you just trained \u2014 no thinking required.",
+				"description": "Right after you finish a session, an AI suggests 3–5 cool-down stretches for the muscles you actually trained, each with a hold time to aim for.",
+				"image": "",
+				"benefit": "End every workout with a warm-down that targets what you just trained — no thinking required.",
 				"technicalNote": "The workout-completion celebration POSTs the session's exercises, split, and PRs to /api/workout-summary, where Groq returns the stretches. The result is persisted to the WorkoutLog's aiSummary field so it's generated exactly once, then re-surfaces on the dashboard for today's workout."
 			}
 		],
@@ -502,21 +565,21 @@
 				"title": "Materialized View Pattern",
 				"problem": "Scanning the full WorkoutLog collection on every set to check for a PR would hurt performance as the dataset grew.",
 				"solution": "Introduced a denormalized ExerciseRecords collection that stores only the current PR per exercise per user, updated atomically with $max / $set every time a set is completed.",
-				"result": "PR lookups run in O(1) time with zero full scans and no race conditions, even under concurrent sessions."
+				"result": "PR checks read the current exercise record instead of scanning the full workout history."
 			},
 			{
 				"id": "mongo-aggregation",
 				"title": "MongoDB Aggregation Pipelines",
-				"problem": "Dashboard widgets each needed complex, multi-stage computations \u2014 weekly volume, 1RM trends, adherence scores, and more.",
-				"solution": "Built one purpose-specific aggregation pipeline per widget ($unwind \u2192 $group \u2192 $sort \u2192 $project), filtering out zero-weight sets directly at the database layer.",
-				"result": "Analytics load in under 200ms even for users with six or more months of data, with zero computation happening on the client."
+				"problem": "Dashboard widgets each needed complex, multi-stage computations — weekly volume, 1RM trends, adherence scores, and more.",
+				"solution": "Built one purpose-specific aggregation pipeline per widget ($unwind → $group → $sort → $project), filtering out zero-weight sets directly at the database layer.",
+				"result": "The database returns the aggregates each widget needs, reducing the work sent to the client."
 			},
 			{
 				"id": "server-components",
 				"title": "Server-first Data Architecture",
 				"problem": "Client-side fetching created request waterfalls, producing a loading spinner for every dashboard section on first load.",
 				"solution": "Moved all dashboard data fetching into a top-level Server Component using Promise.all, with each fetch wrapped in its own try/catch.",
-				"result": "No more client-side waterfalls \u2014 every page renders with all its data already in place, and a single failing fetch never blocks the rest of the page."
+				"result": "No more client-side waterfalls — every page renders with all its data already in place, and a single failing fetch never blocks the rest of the page."
 			},
 			{
 				"id": "custom-hooks",
@@ -530,7 +593,7 @@
 				"title": "PWA + Service Workers",
 				"problem": "Gyms often have weak or no cellular signal, but the app still needed to feel fast and native.",
 				"solution": "Added a service worker with a cache-first strategy for static assets, plus the Web Notifications API for background rest timer alerts.",
-				"result": "Repeat visits load instantly, and rest timer notifications fire reliably even when the phone is locked or the app is in the background."
+				"result": "Static assets can be reused on repeat visits. Background notifications depend on browser support and user permission; full offline workout sync remains planned."
 			},
 			{
 				"id": "server-actions",
@@ -542,7 +605,7 @@
 			{
 				"id": "fuzzy-exercise-matching",
 				"title": "Fuzzy Exercise Matching Pipeline",
-				"problem": "AI-generated exercise names rarely match the library exactly \u2014 word order differs ('Seated Calf Raise' vs 'Calf Raise (Seated)'), names are mistyped ('Hip Thrust' as 'Hit Thrust'), and custom exercises can sit under non-canonical muscle groups like 'Glutes'.",
+				"problem": "AI-generated exercise names rarely match the library exactly — word order differs ('Seated Calf Raise' vs 'Calf Raise (Seated)'), names are mistyped ('Hip Thrust' as 'Hit Thrust'), and custom exercises can sit under non-canonical muscle groups like 'Glutes'.",
 				"solution": "Built an order-insensitive token matcher that tolerates single-character typos and treats the AI name as a subset of a library name, running against candidates normalized from every stored muscle group to the same canonical set.",
 				"result": "Commonly mismatched exercises now auto-resolve instead of being flagged as new or sent to manual review."
 			}
@@ -556,7 +619,7 @@
 				},
 				{
 					"label": "Server Actions",
-					"description": "Every mutation \u2014 logging a set, creating a plan, updating a timer \u2014 runs as a Server Action triggered from a client form. There are no API routes and no client-side fetch calls for writes."
+					"description": "Every mutation — logging a set, creating a plan, updating a timer — runs as a Server Action triggered from a client form. There are no API routes and no client-side fetch calls for writes."
 				},
 				{
 					"label": "MongoDB Atlas",
@@ -575,77 +638,77 @@
 		"technicalChallenges": [
 			{
 				"id": "pr-lookup-optimization",
-				"challenge": "O(1) PR lookup without a dedicated database",
-				"difficulty": "A naive approach re-scans every past set for a given exercise each time a new set is completed \u2014 an O(n) cost that grows linearly with a user's workout history.",
+				"challenge": "Checking personal records without scanning workout history",
+				"difficulty": "A naive approach re-scans every past set for a given exercise each time a new set is completed — an O(n) cost that grows linearly with a user's workout history.",
 				"solution": "Introduced a materialized ExerciseRecords collection. Each time a set is completed, a single atomic update uses $max to compare against the stored PR and $set to update it if it's been beaten.",
-				"outcome": "PR detection stays O(1) whether a user has logged 10 sets or 10,000. The same materialized view also feeds the progress charts, so no additional queries are needed."
+				"outcome": "PR detection reads a dedicated exercise record rather than walking the full history of completed sets."
 			},
 			{
 				"id": "persistent-timers",
 				"challenge": "Rest timers that survive app switching",
 				"difficulty": "Browsers throttle setTimeout once a tab is backgrounded, and on mobile, switching over to something like Spotify would kill the timer outright.",
 				"solution": "Used the Web Notifications API to schedule an alert for when the timer ends, so the Service Worker can fire it even if the tab is closed. Timer state is also serialized to localStorage on every tick so it can be restored accurately.",
-				"outcome": "Rest timers now keep working reliably even when users switch apps, lock their phone, or close the browser tab entirely \u2014 a must-have for real gym use."
+				"outcome": "Rest timers now keep working reliably even when users switch apps, lock their phone, or close the browser tab entirely — a must-have for real gym use."
 			},
 			{
 				"id": "analytics-aggregation",
 				"challenge": "Aggregating months of workout data into responsive dashboards",
 				"difficulty": "A user training daily for six-plus months accumulates thousands of set records, and computing aggregates on the client would freeze the UI.",
-				"solution": "Moved all aggregation into MongoDB itself. Each dashboard widget runs its own purpose-built pipeline ($match \u2192 $group \u2192 $sort) directly at the database level, so the server only ever fetches pre-computed arrays.",
-				"outcome": "Dashboards now load pre-computed analytics in under 200ms \u2014 the client just maps the data, it never has to compute it."
+				"solution": "Moved all aggregation into MongoDB itself. Each dashboard widget runs its own purpose-built pipeline ($match → $group → $sort) directly at the database level, so the server only ever fetches pre-computed arrays.",
+				"outcome": "Dashboards receive pre-computed aggregates, leaving the client to render charts rather than process raw workout history."
 			},
 			{
 				"id": "data-modeling",
 				"challenge": "Three workout modes sharing one schema",
 				"difficulty": "Live, Manual, and Plan modes overlap but also diverge in meaningful ways, and warm-up sets must never be persisted. A single flat schema risked nullable fields scattered everywhere.",
-				"solution": "Modeled sessions as a TypeScript discriminated union \u2014 Session = LiveSession | ManualSession | PlannedSession \u2014 sharing a common base with mode-specific payloads, and narrowed the type before anything is persisted.",
+				"solution": "Modeled sessions as a TypeScript discriminated union — Session = LiveSession | ManualSession | PlannedSession — sharing a common base with mode-specific payloads, and narrowed the type before anything is persisted.",
 				"outcome": "A single WorkoutLog collection now stores all three modes without a single nullable field. TypeScript itself enforces that warm-up sets can never be written, and adding a fourth mode is just a matter of adding a new union variant."
 			},
 			{
 				"id": "ai-output-parsing",
 				"challenge": "Turning free-form LLM output into a validated plan",
-				"difficulty": "A language model returns anything \u2014 extra prose, the wrong number of days, off-schedule days, or muscle-group tags that don't belong to the chosen split.",
+				"difficulty": "A language model returns anything — extra prose, the wrong number of days, off-schedule days, or muscle-group tags that don't belong to the chosen split.",
 				"solution": "The prompt demands tagged lines ([DAY], [RATIONALE], [EXERCISE]) which a parser reconstructs into days, re-orders to the user's chosen weekdays, and validates (day count, muscle tags, per-day assignment) before a plan is ever shown.",
 				"outcome": "Malformed generations surface a clear error and can be retried instead of creating corrupt plans."
 			}
 		],
 		"performance": [
 			{
-				"metric": "PR Lookup Time",
-				"value": "O(1)",
-				"sublabel": "Materialized view eliminates scans"
-			},
-			{
-				"metric": "DB Calls for Warm-ups",
-				"value": "0",
-				"sublabel": "All client-side computation"
-			},
-			{
-				"metric": "Workout Modes",
+				"metric": "Workout modes",
 				"value": "3",
-				"sublabel": "Live \u00b7 Manual \u00b7 Plan"
+				"sublabel": "Live, manual, and plan-based logging"
 			},
 			{
-				"metric": "Heatmap Span",
+				"metric": "Warm-up requests",
+				"value": "0",
+				"sublabel": "Calculated on the device"
+			},
+			{
+				"metric": "Consistency view",
 				"value": "52 weeks",
-				"sublabel": "Full year at a glance"
+				"sublabel": "A full year of training history"
 			},
 			{
-				"metric": "Analytics Load",
-				"value": "<200ms",
-				"sublabel": "Server-side aggregation"
+				"metric": "PR checks",
+				"value": "Indexed",
+				"sublabel": "Dedicated exercise records collection"
 			},
 			{
-				"metric": "Initial Paint",
-				"value": "Sub-second",
-				"sublabel": "Zero client waterfalls"
+				"metric": "AI programs",
+				"value": "Review first",
+				"sublabel": "Match exercises before saving"
+			},
+			{
+				"metric": "Delivery",
+				"value": "PWA",
+				"sublabel": "Installable from the browser"
 			}
 		],
 		"designDecisions": [
 			{
 				"decision": "Dark theme by default",
 				"problem": "Gym lighting swings from harsh fluorescents to dim basements, and a light theme causes glare when you're glancing at your phone between sets.",
-				"rationale": "Dark surfaces paired with high-contrast orange accents stay readable in almost any lighting condition. Orange (HSL 24\u00b0) was chosen specifically for its visibility against dark backgrounds."
+				"rationale": "Dark surfaces paired with high-contrast orange accents stay readable in almost any lighting condition. Orange (HSL 24°) was chosen specifically for its visibility against dark backgrounds."
 			},
 			{
 				"decision": "Bottom navigation on mobile",
@@ -659,7 +722,7 @@
 			},
 			{
 				"decision": "Glassmorphism cards",
-				"problem": "Live sessions pack a lot of information onto one screen \u2014 timer, current set, volume \u2014 and flat cards started to feel cluttered.",
+				"problem": "Live sessions pack a lot of information onto one screen — timer, current set, volume — and flat cards started to feel cluttered.",
 				"rationale": "Backdrop-blur cards add depth without relying on distracting borders, letting content float on translucent surfaces while the dark background breathes through underneath."
 			}
 		],
@@ -728,13 +791,13 @@
 			},
 			{
 				"title": "Offline Sync",
-				"description": "Full offline support via IndexedDB \u2014 queue sets locally while offline and sync automatically once connectivity returns.",
+				"description": "Full offline support via IndexedDB — queue sets locally while offline and sync automatically once connectivity returns.",
 				"status": "exploring",
 				"icon": "wifi-off"
 			},
 			{
 				"title": "Apple Watch App",
-				"description": "Start sessions, view your current exercise, and complete sets \u2014 all from the wrist.",
+				"description": "Start sessions, view your current exercise, and complete sets — all from the wrist.",
 				"status": "exploring",
 				"icon": "watch"
 			}
@@ -742,13 +805,13 @@
 		"lessonsLearned": [
 			{
 				"lesson": "The materialized view was the single best architectural decision in the project.",
-				"whatWentWell": "O(1) PR lookups eliminated a performance bottleneck before it ever became one, and the same structure naturally became the data source for the progress charts.",
+				"whatWentWell": "Keeping current personal records in a dedicated collection removed the need to scan workout history during a live session.",
 				"rebuild": "I'd build every read-heavy path this way from day one, rather than retrofitting it later as a performance fix."
 			},
 			{
 				"lesson": "Three logging modes turned out to be one too many for an initial launch.",
 				"whatWentWell": "Live Mode was clearly the standout feature, while Manual and Plan modes saw much lighter use early on.",
-				"rebuild": "I'd ship with just Live Mode and add the others based on real user requests \u2014 building all three up front added about two weeks to the MVP timeline."
+				"rebuild": "I'd ship with just Live Mode and add the others based on real user requests — building all three up front added about two weeks to the MVP timeline."
 			},
 			{
 				"lesson": "Server Actions quietly eliminated an entire category of bugs.",
@@ -832,9 +895,7 @@
 			"tagline": "A full-stack media discovery platform with SSR/ISR, a TypeScript normalization layer across TMDB's Movie & TV APIs, and sub-second TTFB via parallel server-side data fetching.",
 			"role": "Lead Full-Stack Developer",
 			"timeline": "6 weeks \u00b7 2026",
-			"platform": [
-				"Web"
-			],
+			"platform": ["Web"],
 			"users": "Public",
 			"status": "live",
 			"year": "2026"
@@ -1214,9 +1275,7 @@
 			"tagline": "A command-driven portfolio built with the Next.js App Router and Framer Motion. Visitors type intent instead of hunting through links, and the site answers like a product, not a resume.",
 			"role": "Full Stack Developer",
 			"timeline": "Ongoing \u00b7 2026",
-			"platform": [
-				"Web"
-			],
+			"platform": ["Web"],
 			"users": "Recruiters & clients",
 			"status": "live",
 			"year": "2026"
@@ -1570,420 +1629,6 @@
 				"items": [
 					{
 						"name": "JSON-driven"
-					}
-				]
-			}
-		]
-	},
-	"mindrop": {
-		"slug": "mindrop",
-		"meta": {
-			"title": "Mindrop — Your<br />Second Brain",
-			"tagline": "One box for everything in your head. Expenses, ideas, books, travel — just type it. Mindrop classifies it, remembers the amounts, and answers when you ask.",
-			"role": "Creator & Full-Stack Engineer",
-			"timeline": "3 weeks · 2025–2026",
-			"platform": [
-				"Web"
-			],
-			"users": "Live · Free to start",
-			"status": "live",
-			"year": "2026"
-		},
-		"hero": {
-			"mockupType": "both",
-			"alt": "Mindrop homepage hero — one-box capture demo with live classification, month totals, and recall stats",
-			"image": "/mindrop/hero.png"
-		},
-		"links": {
-			"live": "https://drop-a-thought.vercel.app/",
-			"github": "https://github.com/lokesh-dc/second-brain"
-		},
-		"quickFacts": [
-			{
-				"label": "Role",
-				"value": "Creator \u00b7 Full-Stack Engineer"
-			},
-			{
-				"label": "Timeline",
-				"value": "3 weeks"
-			},
-			{
-				"label": "Platform",
-				"value": "Web"
-			},
-			{
-				"label": "Stack",
-				"value": "Next.js 16 \u00b7 Supabase"
-			},
-			{
-				"label": "Status",
-				"value": "Live"
-			}
-		],
-		"problem": {
-			"headline": "Capture is the bottleneck, not storage.",
-			"body": "Most life-logging tools make you choose a category, folder, or tag before you type. That friction kills the habit. Expenses live in one app, ideas in another, books in a third \u2014 and when you finally ask \u201cwhat did I spend on food in April?\u201d you\u2019re grep-ing your own brain. Memory shouldn\u2019t require a filing system."
-		},
-		"solution": {
-			"headline": "Type first. Structure later \u2014 with AI that earns its keep.",
-			"body": "Mindrop is a second brain for the web: one input bar that accepts anything. A Groq classifier splits multi-fact inputs into logical groups (groceries vs electronics), Gemini embeds each item as a 3072-dim vector in pgvector, and an entity graph links people, books, brands, and places. Ask in plain English \u2014 \u201cwhat did I read this week?\u201d or \u201ctotal food spend last month\u201d \u2014 and hybrid search (vector + structured, fused with RRF) returns grounded answers with sum/count/list heuristics. Daily, weekly, and monthly digests narrate your period like a smart friend, not a dashboard.",
-			"image": "/mindrop/how-it-works.png"
-		},
-		"productHighlights": [
-			{
-				"id": "one-box-capture",
-				"title": "One-Box Capture & Auto-Split",
-				"description": "Paste a grocery + electronics list in one line \u2014 Mindrop splits it into two expense items with per-item amounts intact.",
-				"image": "/mindrop/capture.png",
-				"benefit": "Zero friction \u2014 no categories, folders, or tags to pick before you type.",
-				"technicalNote": "Groq gpt-oss-20b is prompted to return {items[]} with category, entities, amount, tags, embedding_doc. Multi-category inputs are grouped (groceries vs electronics) with summaries like \u201cBought groceries: milk (50), bread (40)\u201d. Fallback is a single misc item if the LLM fails."
-			},
-			{
-				"id": "hybrid-search",
-				"title": "Hybrid Search (Vector + Structured)",
-				"description": "Every query runs vector similarity and SQL filters in parallel, fused with Reciprocal Rank Fusion (k=60).",
-				"image": "/mindrop/why-mindrop.png",
-				"benefit": "\u201cHow much on food in April?\u201d finds the right rows even when wording shifts.",
-				"technicalNote": "query_embedding from Gemini (3072 dims) hits match_documents_filtered RPC (cosine, threshold 0.5, top 20) in parallel with a structured Supabase query (category/time/entity filters). Results fused via RRF and sliced to 10."
-			},
-			{
-				"id": "natural-retrieval",
-				"title": "Natural-Language Retrieval + Aggregation",
-				"description": "Ask \u201cwhat did I spend this week?\u201d and get an answer leading with the total, then the breakdown.",
-				"image": "/mindrop/how-it-works.png",
-				"benefit": "No query language to learn \u2014 sums, counts, and lists are inferred from intent.",
-				"technicalNote": "parseQuery rewrites the question + extracts category/time/entity/aggregation. generateRetrievalAnswer precomputes sum/count from fused entries, then prompts Groq for a 3-sentence answer with {answer, entry_ids[], type}. Valid IDs are intersected with fused results; fallback renders the precomputed total."
-			},
-			{
-				"id": "digest-narrative",
-				"title": "Digest \u2014 Today / Week / Month",
-				"description": "A warm, 2\u20133 sentence narrative summarizing what you did, spent, and who kept appearing \u2014 refreshed every 24h.",
-				"image": "/mindrop/digest.png",
-				"benefit": "Your period at a glance, without opening a chart.",
-				"technicalNote": "aggregateData groups by category, sums expenses, finds biggest expense and top entity from entry_entities. Narrative is generated via Groq and upserted to digests(user_id,period) with a <24h freshness check; forceRegenerate bypasses cache."
-			},
-			{
-				"id": "entity-graph",
-				"title": "Entity Graph (Books, People, Brands)",
-				"description": "Every entry links to typed entities \u2014 Atomic Habits (book), Third Wave (brand), Coorg (place) \u2014 via entry_entities.",
-				"image": "/mindrop/features.png",
-				"benefit": "Search \u201cKafka\u201d and get every reading entry, not just keyword hits.",
-				"technicalNote": "classifier extracts entities with ilike-deduped upsert (user_id,name,type). match_documents_filtered aggregates entities as jsonb via entry_entities \u2192 entities join, so vector hits carry their graph."
-			},
-			{
-				"id": "frictionless-retrieval-ui",
-				"title": "Feed, Search, Insights \u2014 Built for Speed",
-				"description": "Timeline grouped by day with staggered entrance, search with query parsing, and insights with period switcher \u2014 all server-rendered.",
-				"image": "/mindrop/mobile-hero.png",
-				"benefit": "Every page paints with data already in place \u2014 no client waterfalls.",
-				"technicalNote": "app/(app)/home is force-dynamic, loads entries via loadEntries() on the server and passes initialEntries to a client EntriesFeed. Animations use Framer Motion with useReducedMotion; day buckets stick to top-0 with backdrop-blur."
-			}
-		],
-		"engineeringHighlights": [
-			{
-				"id": "server-only-ai",
-				"title": "Server-Only Groq + Gemini (No Keys to Browser)",
-				"problem": "Shipping Groq/Gemini keys to the browser would expose secrets and bloat the bundle \u2014 all inference must stay server-side.",
-				"solution": "Moved every AI call behind server actions (actions/entries.ts, actions/search.ts, actions/digest.ts) with server-only imports. Keys live only in .env.local and never ship.",
-				"result": "Zero API keys in the browser bundle; prompts stay centralized on the server while the attack surface shrinks."
-			},
-			{
-				"id": "hybrid-rrf",
-				"title": "Hybrid Search with Reciprocal Rank Fusion",
-				"problem": "Vector search alone misses precise filters (April, \u201cfood\u201d), structured search alone misses semantics (chai \u2248 tea). Either path alone hallucinates or narrows too much.",
-				"solution": "Run both in Promise.all: match_documents_filtered (cosine >0.5, limit 20) + structured entries query (ilike category, gte/lte timestamp, entity ilike). Fuse with RRF K=60, sort, slice 10.",
-				"result": "Recall beats either path alone; one failing path never blocks the other \u2014 each branch is independently try/caught."
-			},
-			{
-				"id": "embedding-pipeline",
-				"title": "3072-d Gemini Embedding Pipeline",
-				"problem": "Embedding dims must exactly match pgvector column, and every entry needs tags + embedding_doc for hybrid retrieval.",
-				"solution": "Classifier emits embedding_doc as \u201c[category] amount currency | items | date\\nSummary: ...\\nTags: ...\u201d \u2014 same string stored in entries.embedding_doc and embedded via gemini-embedding-2 (3072 dims) into entries.embedding vector(3072).",
-				"result": "Vector hits are explainable: the doc string doubles as structured filter text and vector text, keeping the two retrieval paths aligned."
-			},
-			{
-				"id": "rpc-filter",
-				"title": "match_documents_filtered RPC + RLS",
-				"problem": "Original migrations omitted tags, embedding_doc, digests, and the filtered RPC \u2014 hybridSearch had no server-side filter.",
-				"solution": "Consolidated supabase/migrations/0001_full_schema.sql with entries.tags, entries.embedding_doc, digests table, and CREATE OR REPLACE match_documents_filtered returning category_* + entities jsonb aggregated via jsonb_agg. RLS enable + per-user policies on all tables.",
-				"result": "One RPC serves vector + structured filters atomically; RLS guarantees users only see their own entries/entities/digests."
-			},
-			{
-				"id": "proxy-auth-gate",
-				"title": "Proxy Auth Gate (Next 16) With Onboarding State Machine",
-				"problem": "Auth needs to enforce a clear state machine: onboarding \u2192 login \u2192 setup \u2192 app, with an onboarding_complete cookie and Supabase session cookies.",
-				"solution": "proxy.ts (Next 16 rename of middleware) checks Supabase session + onboarding_complete cookie + user_profiles.setup_complete, redirecting to the correct segment.",
-				"result": "No flash of wrong screen; onboarding animation (animated circle + word-staggered motion) gives a polished first-run feel on the web."
-			}
-		],
-		"architecture": {
-			"caption": "Capture is server-first: the browser posts raw text, the server classifies, embeds, and links \u2014 retrieval fuses vector and SQL before any LLM sees the result.",
-			"layers": [
-				{
-					"label": "Input Bar \u2192 Server Action",
-					"description": "EntrySheet/InputBar posts raw_text to actions/entries.ts logEntry(). createClient() validates session, classifyAndSave() runs."
-				},
-				{
-					"label": "Groq Classifier (gpt-oss-20b)",
-					"description": "Prompts for {items[]} with category/entities/amount/tags/embedding_doc. Splits multi-fact inputs; fallback is misc with raw_text."
-				},
-				{
-					"label": "Gemini Embeddings \u2192 pgvector",
-					"description": "generateEmbedding() calls gemini-embedding-2 (3072 dims); vectors stored in entries.embedding vector(3072) alongside tags + embedding_doc."
-				},
-				{
-					"label": "Supabase + RPC Layer",
-					"description": "Tables: entries, categories, entities, entry_entities, user_profiles, digests. RPC match_documents_filtered does cosine search with category/time/entity filters and returns entities jsonb."
-				},
-				{
-					"label": "Hybrid RRF + Retrieval",
-					"description": "hybridSearch fuses vector + structured arrays via 1/(K+rank+1), K=60. generateRetrievalAnswer precomputes sum/count, then prompts Groq for a grounded 3-sentence answer."
-				},
-				{
-					"label": "Proxy Auth + RLS",
-					"description": "proxy.ts gates onboarding/login/setup/app; RLS policies enforce auth.uid() = user_id on every table. Digests cached 24h via upsert on (user_id,period)."
-				}
-			]
-		},
-		"technicalChallenges": [
-			{
-				"id": "multi-fact-split",
-				"challenge": "Splitting one line into multiple structured items without losing per-item cost",
-				"difficulty": "Users paste \u201cspent 50 on milk, 40 on bread, 1000 on keyboard\u201d \u2014 a naive classifier lumps it into one expense with a single amount, destroying granularity.",
-				"solution": "Prompt demands logical grouping: different categories or different expense types become separate items, each with its own summary listing item names + individual costs and amount = group total. embedding_doc carries the same grouping so vector and SQL agree.",
-				"outcome": "Groceries (90) and electronics (1300) become two entries; search \u201cmilk\u201d hits only the grocery item, and sums remain accurate per tag."
-			},
-			{
-				"id": "rrf-fusion-tuning",
-				"challenge": "Fusing two ranked lists that disagree on relevance without double-counting",
-				"difficulty": "Vector top-3 may miss an exact time match that SQL ranks #1; naive interleaving duplicates entries or overweights one signal.",
-				"solution": "RRF: score = \u03a3 1/(K+rank+1) per list, K=60. Entries deduped in a Map, scored from both lists, sorted, sliced to 10. Each list capped at 20, threshold 0.5 for vectors, and structured branch entity-filtered post-fetch.",
-				"outcome": "Queries like \u201cbooks this week\u201d surface correctly even when the embedding paraphrases \u201creading\u201d and the SQL clamps week bounds \u2014 neither list dominates."
-			},
-			{
-				"id": "time-entity-resolution",
-				"challenge": "Grounding \u201cthis week\u201d, \u201cApril\u201d, or \u201cKafka\u201d to real filters before retrieval",
-				"difficulty": "LLM time ranges drift (Monday vs Sunday start, IST vs UTC), and entity names vary (\u201cThird Wave\u201d vs \u201cThird Wave Coffee\u201d).",
-				"solution": "parseQuery prompts Groq for {intent, rewritten_query, category_filter, time_filter{range,from,to}, entity_filter, aggregation} + local resolveTimeFilter() converts relative ranges (today/yesterday/this_week/last_week/this_month/last_month) to ISO via Monday-start week math. Entity/category matches are ILIKE %name% on the server.",
-				"outcome": "Natural language like \u201cwhat did I spend this week\u201d rewrites to \u201cexpenses and money spent\u201d with exact from/to ISO, so match_documents_filtered filters by timestamp without LLM date math errors."
-			},
-			{
-				"id": "embedding-dim-alignment",
-				"challenge": "Keeping Gemini dims and Postgres vector dims in lockstep",
-				"difficulty": "A mismatch (e.g., 768 vs 3072) breaks every insert and every RPC. The original schema file omitted the column entirely.",
-				"solution": "Created 0001_full_schema.sql with entries.embedding vector(3072) + tags text[] + embedding_doc text, and documented gemini-embedding-2 = 3072 in code. RPC signature pins vector(3072) and uses ivfflat guidance only after data exists.",
-				"outcome": "Inserts and similarity search share a single truth; no silent truncation or dimension error at runtime."
-			}
-		],
-		"performance": [
-			{
-				"metric": "Embedding Dim",
-				"value": "3072",
-				"sublabel": "gemini-embedding-2 \u2194 vector(3072)"
-			},
-			{
-				"metric": "RRF K",
-				"value": "60",
-				"sublabel": "Reciprocal Rank Fusion constant"
-			},
-			{
-				"metric": "Match Threshold",
-				"value": "0.5",
-				"sublabel": "Cosine similarity filter"
-			},
-			{
-				"metric": "Top K per Path",
-				"value": "20 \u2192 10",
-				"sublabel": "20 each, fused to 10"
-			},
-			{
-				"metric": "Categories",
-				"value": "8",
-				"sublabel": "expense/read/travel/idea/\u2026"
-			},
-			{
-				"metric": "Digest Cache",
-				"value": "24h",
-				"sublabel": "upsert on (user_id,period)"
-			}
-		],
-		"designDecisions": [
-			{
-				"decision": "Paper & ink, not glass & neon",
-				"problem": "A second brain should feel like paper you keep reaching for, not a dashboard you tolerate.",
-				"rationale": "Mindrop tokens paper #faf9f7 + ink #1a1a1a + brand #7F77DD borrow from journals, not dashboards. DM Serif Display for headings, DM Sans for body, hairline #f1f5f9 and line #e2e8f0 keep chrome quiet so entries read."
-			},
-			{
-				"decision": "Server renders, client animates",
-				"problem": "Client-side fetching would show skeletons on every tab; eager animation hurts reduced-motion users.",
-				"rationale": "Home/search are force-dynamic server components (loadEntries on the server, props to EntriesFeed). Framer Motion only handles entrance + onboarding word-stagger, gated by useReducedMotion."
-			},
-			{
-				"decision": "Prompt contracts versioned in code",
-				"problem": "Prompts can drift when duplicated across features, making evaluation non-deterministic.",
-				"rationale": "Prompts live in lib/ai/* as versioned contracts. Hybrid search + retrieval can be evaluated deterministically across builds without duplication."
-			},
-			{
-				"decision": "Digests as narratives, not charts",
-				"problem": "A personal summary shouldn\u2019t feel like an expense report.",
-				"rationale": "Raw counts + top entity + biggest expense are fed to Groq with a warm-friend prompt: 2\u20133 sentences, no bullets, no markdown \u2014 a friend recapping your week, not a chart."
-			}
-		],
-		"gallery": [
-			{
-				"url": "/mindrop/capture.png",
-				"alt": "Capture demo close-up — “spent 80 on chai” becomes a typed expense with amount and tags",
-				"type": "screenshot",
-				"device": "desktop"
-			},
-			{
-				"url": "/mindrop/features.png",
-				"alt": "Six capabilities, one flow — the live feature grid on the homepage",
-				"type": "screenshot",
-				"device": "desktop"
-			},
-			{
-				"url": "/mindrop/problems.png",
-				"alt": "The problem framing — memory vs system, in four cards",
-				"type": "screenshot",
-				"device": "desktop"
-			},
-			{
-				"url": "/mindrop/digest.png",
-				"alt": "Weekly digest teaser — your period narrated back in two warm sentences",
-				"type": "screenshot",
-				"device": "desktop"
-			},
-			{
-				"url": "/mindrop/why-mindrop.png",
-				"alt": "Why Mindrop — Notes vs Sheets vs Mindrop on capture, organizing, and recall",
-				"type": "screenshot",
-				"device": "desktop"
-			},
-			{
-				"url": "/mindrop/mobile-hero.png",
-				"alt": "Mobile hero — the same one-box flow on a phone",
-				"type": "screenshot",
-				"device": "phone"
-			}
-		],
-		"roadmap": [
-			{
-				"title": "Live on Vercel",
-				"description": "Public homepage, email-OTP auth, and the full capture → classify → hybrid search → insights loop deployed. Free to start, live to try.",
-				"status": "shipped",
-				"icon": "sparkles"
-			},
-			{
-				"title": "Categories + entity index",
-				"description": "The categories grid, entity detail pages, and linked entries shipped — the placeholder tab is gone.",
-				"status": "shipped",
-				"icon": "sparkles"
-			},
-			{
-				"title": "Instant-feeling capture",
-				"description": "Capture confirms with a Sonner toast + router.refresh() while Groq and Gemini finish — no spinner blocking the habit.",
-				"status": "shipped",
-				"icon": "sparkles"
-			},
-			{
-				"title": "Seeded public demo",
-				"description": "The live site tells the story; next is a no-signup demo with seeded entries so anyone can try Ask Mind without a Supabase account.",
-				"status": "planned",
-				"icon": "message-square"
-			},
-			{
-				"title": "Offline queue (PWA)",
-				"description": "Queue raw_text locally when offline and flush via classifyAndSave when back online — the habit shouldn’t break on bad signal.",
-				"status": "exploring",
-				"icon": "wifi-off"
-			}
-		],
-		"lessonsLearned": [
-			{
-				"lesson": "The schema is the missing feature.",
-				"whatWentWell": "Consolidating 0001_full_schema.sql with tags, embedding_doc, digests, and match_documents_filtered unblocked the entire hybrid path in one migration.",
-				"rebuild": "Ship the schema as the first PR. Everything else \u2014 classifier prompts, RRF, digests \u2014 waited on those columns."
-			},
-			{
-				"lesson": "Server-only AI is a posture, not a flag.",
-				"whatWentWell": "Moving Groq/Gemini behind server-only actions removed keys from the bundle and made the proxy auth gate the single choke point.",
-				"rebuild": "Mark every AI module server-only from day one; never let a client import leak a key \u2014 lint for it."
-			},
-			{
-				"lesson": "RRF forgives imperfect ranking.",
-				"whatWentWell": "Neither vector nor SQL had to be perfect; fusion made the top-10 feel right while each path stayed simple.",
-				"rebuild": "Start with RRF early \u2014 don\u2019t over-tune embeddings or SQL; let fusion cover you and iterate on prompts instead."
-			}
-		],
-		"techStack": [
-			{
-				"category": "Framework",
-				"items": [
-					{
-						"name": "Next.js 16"
-					},
-					{
-						"name": "React 19"
-					},
-					{
-						"name": "TypeScript"
-					}
-				]
-			},
-			{
-				"category": "AI",
-				"items": [
-					{
-						"name": "Groq gpt-oss-20b"
-					},
-					{
-						"name": "Gemini Embedding 3072"
-					},
-					{
-						"name": "Framer Motion"
-					}
-				]
-			},
-			{
-				"category": "Data",
-				"items": [
-					{
-						"name": "Supabase"
-					},
-					{
-						"name": "pgvector"
-					},
-					{
-						"name": "Postgres RLS"
-					}
-				]
-			},
-			{
-				"category": "UI",
-				"items": [
-					{
-						"name": "Tailwind v4"
-					},
-					{
-						"name": "DM Serif / DM Sans"
-					},
-					{
-						"name": "Vaul"
-					},
-					{
-						"name": "Sonner"
-					}
-				]
-			},
-			{
-				"category": "Infra",
-				"items": [
-					{
-						"name": "Vercel"
-					},
-					{
-						"name": "Supabase Auth"
 					}
 				]
 			}

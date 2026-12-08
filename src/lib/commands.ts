@@ -102,7 +102,7 @@ function buildCommands(): PaletteCommand[] {
       id: `project-${slug}`,
       slash: `/project-${slug}`,
       title,
-      subtitle: v2.meta?.tagline ?? v2.meta?.role ?? "Case study",
+      subtitle: v2.meta?.tagline ?? v2.meta?.role ?? "Project details",
       keywords: [slug, title, v2.meta?.tagline ?? "", ...stack].join(" ").toLowerCase().split(/\s+/),
       group: "Projects",
       href: `/projects/${slug}`,

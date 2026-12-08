@@ -1,29 +1,9 @@
 import type { Metadata } from "next";
-import { Poppins, Lato, Caveat } from "next/font/google";
 import "./globals.css";
-
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-});
-
-const lato = Lato({
-  variable: "--font-lato",
-  subsets: ["latin"],
-  weight: ["400", "700", "900"],
-});
-
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-});
 
 export const metadata: Metadata = {
   title: "Lokesh Choudhary | Portfolio",
-  description: "Minimalist portfolio with an AI assistant",
+  description: "Hey, I’m Lokesh. Senior Software Engineer, product builder, and a curious mind. Explore my work across thoughtful interfaces, everyday tools, and AI.",
 };
 
 import { ChatProvider } from "@/context/ChatContext";
@@ -33,7 +13,7 @@ import Header from "@/components/Header";
 
 import { ThemeProvider } from "@/components/ThemeProvider";
 import MobileNav from "@/components/MobileNav";
-import CustomCursor from "@/components/CustomCursor";
+import Footer from "@/components/Footer";
 import LayoutWrapper from "@/components/LayoutWrapper";
 import ScrollToTop from "@/components/ScrollToTop";
 
@@ -45,25 +25,25 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${lato.variable} ${caveat.variable} antialiased scroll-smooth`}
+      className="antialiased"
       suppressHydrationWarning
     >
-      <body className="bg-white dark:bg-[#0a0a0a] text-stone-900 dark:text-stone-100">
+      <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <ScrollToTop />
-        <div className="mesh-gradient" aria-hidden="true" />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
           <ChatProvider>
-            <CustomCursor />
             <Header />
             <LayoutWrapper>
-              <main className="flex-1 flex flex-col pt-20 md:pt-24">
+              <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col">
                 {children}
               </main>
+              <Footer />
             </LayoutWrapper>
             <MobileNav />
             <GlobalSidebar />

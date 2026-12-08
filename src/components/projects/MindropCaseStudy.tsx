@@ -8,6 +8,7 @@ import SectionHeader from "@/components/projects/SectionHeader";
 import ProjectGallery from "@/components/projects/ProjectGallery";
 import { cleanText, TitleLines } from "@/lib/text";
 import Image from "next/image";
+import ProjectJourney from "@/components/projects/ProjectJourney";
 
 const project = projectsV2Data["mindrop"] as unknown as Project;
 
@@ -38,7 +39,7 @@ type Project = {
   };
   links: { live?: string; github?: string };
   hero: { image: string; alt: string };
-  solution: { image: string };
+  solution: { image: string; body: string };
   productHighlights: {
     title: string;
     description: string;
@@ -151,6 +152,15 @@ export default function MindropCaseStudy() {
             </a>
           </div>
 
+          <ProjectJourney
+            label="From a thought to a useful memory"
+            tone="violet"
+            steps={[
+              { title: "Drop it", description: "Write an expense, a book, an idea, or a trip in your own words." },
+              { title: "Connect it", description: "AI classifies the details and links related people, places, and topics." },
+              { title: "Ask it back", description: "Search naturally, review your reports, and find the entries behind an answer." },
+            ]}
+          />
           <div className="relative overflow-hidden rounded-xl border border-stone-200 dark:border-stone-800 bg-paper">
             <Image
               className="w-full h-auto object-cover"
@@ -158,7 +168,8 @@ export default function MindropCaseStudy() {
               height={600}
               width={1200}
               src={project.hero.image}
-              priority
+              sizes="(max-width: 768px) 100vw, 760px"
+              preload
             />
           </div>
         </header>
@@ -168,8 +179,9 @@ export default function MindropCaseStudy() {
           <SectionHeader num="01" label="Context" title="Why Mindrop exists" />
           <div className="space-y-5 text-lg font-light leading-relaxed text-stone-600 dark:text-stone-400">
             <p>
-              Mindrop is a second brain for the web — Next.js 16 App Router, Tailwind v4, Framer Motion, and Supabase
-              with <code className="rounded bg-stone-100 dark:bg-stone-800 px-1.5 py-0.5 text-sm">@supabase/ssr</code>, with every AI call running server-side.
+              Mindrop brings everyday thoughts, expenses, reading, and travel into one place.
+              I built it around a daily habit: capture the thought while it is fresh,
+              then let the app organize it so you can find it later.
             </p>
             <p>
               The thesis is simple: memory shouldn&apos;t require a filing system. You drop one line — “spent ₹240 at Third Wave”,
@@ -205,21 +217,15 @@ export default function MindropCaseStudy() {
         <section id="solution" className="scroll-mt-28">
           <SectionHeader num="03" label="Solution" title="What we created" />
           <div className="space-y-5 text-[17px] font-light leading-relaxed text-stone-600 dark:text-stone-400">
-            <p>
-              Mindrop keeps one input bar and pushes all structure to the server. Raw text hits a Server Action, Groq
-              <code className="mx-1 rounded bg-stone-100 dark:bg-stone-800 px-1.5 py-0.5 text-sm">gpt-oss-20b</code>
-              splits it into typed items, Gemini
-              <code className="mx-1 rounded bg-stone-100 dark:bg-stone-800 px-1.5 py-0.5 text-sm">gemini-embedding-2</code>
-              embeds each <code className="rounded bg-stone-100 dark:bg-stone-800 px-1.5 py-0.5 text-sm">embedding_doc</code> as 3072 dims in pgvector, and an entity graph links books, brands, and places.
-            </p>
-            <ul className="space-y-2.5">
-              <li>Ask in plain English — “what did I read this week?” or “total food spend last month” — and the query parser rewrites intent + extracts filters before any search runs.</li>
-              <li>Vector (cosine &gt; 0.5, top 20) and structured (ilike + time range) results are fused with Reciprocal Rank Fusion, K=60, then sliced to 10.</li>
-              <li>Sum/count/list are precomputed from fused entries; Groq then narrates a 2–3 sentence answer grounded in those entries.</li>
-              <li>Daily/weekly/monthly digests aggregate via SQL, narrate via Groq, and cache 24h in a digests table — warm, not robotic.</li>
+            <p>{cleanText(project.solution.body)}</p>
+            <ul className="space-y-2.5 border-l-2 border-violet-300 pl-5 dark:border-violet-500/40">
+              <li>Capture mixed thoughts in one input, with amounts and categories extracted automatically.</li>
+              <li>Connect recurring entities and organize entries with categories and subcategories.</li>
+              <li>Ask plain-English questions and return to the source entries behind the answer.</li>
+              <li>Review plans, activity reports, and sleep alongside your everyday drops.</li>
             </ul>
             <p className="pt-2 text-lg font-normal text-stone-900 dark:text-white">
-              The result is not a dashboard. It&apos;s a journal that answers back.
+              A journal you can ask questions, with enough structure to make the answers useful.
             </p>
           </div>
           <div className="mt-10 overflow-hidden rounded-xl border border-stone-200 dark:border-stone-800">
@@ -405,8 +411,8 @@ export default function MindropCaseStudy() {
             Stop losing thoughts
           </h2>
           <p className="mt-4 text-stone-600 dark:text-stone-400 font-light leading-relaxed max-w-md mx-auto">
-            Mindrop is live — capture takes seconds and answers come back with numbers.
-            Free to start, 30 seconds to your first drop.
+            Sign in with Google, drop your first thought, and explore how your entries
+            connect across categories, entities, and reports.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a
@@ -440,15 +446,6 @@ export default function MindropCaseStudy() {
             >
               <span className="font-sans text-xl md:text-2xl font-semibold tracking-[-0.02em] text-stone-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                 FitTrack Fitness Tracker
-              </span>
-              <ExternalLink className="h-5 w-5 shrink-0 text-stone-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors" />
-            </Link>
-            <Link
-              href="/projects/klicky"
-              className="flex items-baseline justify-between gap-6 border-t border-stone-200 dark:border-stone-800 py-6"
-            >
-              <span className="font-sans text-xl md:text-2xl font-semibold tracking-[-0.02em] text-stone-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                Klicky — Real Keyboards, Zero Hardware
               </span>
               <ExternalLink className="h-5 w-5 shrink-0 text-stone-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors" />
             </Link>

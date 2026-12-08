@@ -24,6 +24,9 @@ export default function ChatSidebar({ isOpen, onClose }: ChatSidebarProps) {
 		},
 	]);
 	const [isStreaming, setIsStreaming] = useState(false);
+	// Dynamic follow-up prompts, generated from the live conversation.
+	// Null means "show the static starter prompts".
+	const [suggestions, setSuggestions] = useState<string[] | null>(null);
 	const bottomRef = useRef<HTMLDivElement>(null);
 	const { pendingPrompt, consumePendingPrompt } = useChat();
 
@@ -32,6 +35,31 @@ export default function ChatSidebar({ isOpen, onClose }: ChatSidebarProps) {
 			bottomRef.current?.scrollIntoView({ behavior: "smooth" });
 		}
 	}, [messages, isStreaming, isOpen]);
+
+	// Fire-and-forget: fresh follow-ups replace the starter prompts once ready.
+	// Any failure keeps the current prompts — suggestions are enhancement only.
+	const refreshSuggestions = useCallback(
+		async (turn: { role: string; content: string }[]) => {
+			try {
+				const res = await fetch("/api/chat/suggestions", {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ messages: turn.slice(-6) }),
+				});
+				if (!res.ok) return;
+				const data = await res.json().catch(() => null);
+				const list = Array.isArray(data?.suggestions)
+					? data.suggestions.filter(
+							(s: unknown) => typeof s === "string" && s.trim().length > 0
+						)
+					: [];
+				if (list.length > 0) setSuggestions(list.slice(0, 3));
+			} catch {
+				// keep current prompts
+			}
+		},
+		[]
+	);
 
 	const sendMessage = useCallback(
 		async (text: string) => {
@@ -85,6 +113,16 @@ export default function ChatSidebar({ isOpen, onClose }: ChatSidebarProps) {
 						prev.map((m) => (m.id === assistantId ? { ...m, content: acc } : m))
 					);
 				}
+
+				if (acc.trim().length > 0) {
+					void refreshSuggestions([
+						...history.map((h) => ({
+							role: h.role,
+							content: typeof h.content === "string" ? h.content : "",
+						})),
+						{ role: "assistant", content: acc },
+					]);
+				}
 			} catch {
 				setMessages((prev) =>
 					prev.map((m) =>
@@ -97,7 +135,7 @@ export default function ChatSidebar({ isOpen, onClose }: ChatSidebarProps) {
 				setIsStreaming(false);
 			}
 		},
-		[messages, isStreaming]
+		[messages, isStreaming, refreshSuggestions]
 	);
 
 	// Questions handed off from the command palette auto-send on open.
@@ -175,6 +213,7 @@ export default function ChatSidebar({ isOpen, onClose }: ChatSidebarProps) {
 							<ChatInput
 								onSend={sendMessage}
 								disabled={isStreaming}
+								suggestions={suggestions}
 							/>
 						</div>
 					</motion.aside>

@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import projectsV2Data from "@/lib/projects-v2.json";
+import type { ProjectV2 } from "@/types/project-v2";
 import FitTrackCaseStudy from "@/components/projects/FitTrackCaseStudy";
 import HookedOnMoviesCaseStudy from "@/components/projects/HookedOnMoviesCaseStudy";
 import PortfolioRedesignCaseStudy from "@/components/projects/PortfolioRedesignCaseStudy";
-import KlickyCaseStudy from "@/components/projects/KlickyCaseStudy";
 import MindropCaseStudy from "@/components/projects/MindropCaseStudy";
 import { ProjectHero } from "@/components/projects/ProjectHero";
-import { QuickFactsBar } from "@/components/projects/QuickFactsBar";
 import { ProblemSolution } from "@/components/projects/ProblemSolution";
 import { ProductHighlights } from "@/components/projects/ProductHighlights";
 import { PerformanceDashboard } from "@/components/projects/PerformanceDashboard";
@@ -31,14 +32,13 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
     "fitness-tracker": <FitTrackCaseStudy />,
     "hooked-on-movies": <HookedOnMoviesCaseStudy />,
     "portfolio-redesign": <PortfolioRedesignCaseStudy />,
-    "klicky": <KlickyCaseStudy />,
     "mindrop": <MindropCaseStudy />,
   };
   if (caseStudies[slug]) {
-    return caseStudies[slug];
+    return <div className="editorial-case-study"><div className="editorial-container case-study-breadcrumb"><Link href="/projects" className="text-link"><ArrowLeft size={14} aria-hidden /> Selected work</Link><span className="eyebrow">The product story</span></div>{caseStudies[slug]}</div>;
   }
 
-  const v2Project = (projectsV2Data as Record<string, any>)[slug];
+  const v2Project = (projectsV2Data as unknown as Record<string, ProjectV2>)[slug];
 
   if (!v2Project) {
     notFound();
@@ -47,7 +47,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   return <ProjectV2Page project={v2Project} />;
 }
 
-function ProjectV2Page({ project }: { project: any }) {
+function ProjectV2Page({ project }: { project: ProjectV2 }) {
   return (
     <div className="relative">
       <div className="mesh-gradient" />
