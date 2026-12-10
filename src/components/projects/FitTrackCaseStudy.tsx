@@ -8,12 +8,9 @@ import SectionHeader from "@/components/projects/SectionHeader";
 import ProjectGallery from "@/components/projects/ProjectGallery";
 import { cleanText, TitleLines } from "@/lib/text";
 import Image from "next/image";
+import ProjectJourney from "@/components/projects/ProjectJourney";
 
 const project = projectsV2Data["fitness-tracker"] as unknown as Project;
-
-const featureImages = new Map(
-  project.productHighlights.map((h) => [h.title, h.image] as const)
-);
 
 const hasGallery = project.gallery.some(
   (item) => item.url !== project.hero.image && item.url !== project.solution.image
@@ -147,7 +144,15 @@ export default function FitTrackCaseStudy() {
             </a>
           </div>
 
-          <Image className="rounded-xl" alt={project.hero.alt} height={400} width={800} src={project.hero.image} />
+          <ProjectJourney
+            label="The training loop"
+            steps={[
+              { title: "Plan your training", description: "Build a multi-week plan or review an AI-generated program before saving." },
+              { title: "Log every rep", description: "Record sets, follow your rest timer, and spot a new personal best as you train." },
+              { title: "See the progress", description: "Review exercise trends, training volume, and consistency across the year." },
+            ]}
+          />
+          <Image className="h-auto w-full rounded-xl" alt={project.hero.alt} height={400} width={800} sizes="(max-width: 768px) 100vw, 760px" src={project.hero.image} preload />
         </header>
 
         {/* 01 Context */}
@@ -164,8 +169,8 @@ export default function FitTrackCaseStudy() {
             <p>
               Every interaction is engineered for the gym floor: one hand,
               between sets, often on weak Wi-Fi. Rest timers survive app
-              switches. PR checks resolve without a scan. Warm-ups generate in
-              a single tap and can never be saved by accident.
+              switches. A dedicated records collection keeps PR checks separate from workout history.
+              Warm-ups are calculated locally and kept separate from working sets.
             </p>
           </div>
         </section>
@@ -208,12 +213,12 @@ export default function FitTrackCaseStudy() {
                 Manual, and Plan sessions stay consistent.
               </li>
               <li>
-                Rest timers keep running across app switches and alert from the
-                background.
+                Rest timers track your recovery between sets, with notification
+                support where the browser and permissions allow it.
               </li>
               <li>
-                PR detection resolves in O(1) against a materialized collection,
-                so there is never a scan and never a wait.
+                PR detection reads a dedicated exercise record, avoiding a scan of
+                every past workout when you complete a set.
               </li>
               <li>
                 Warm-ups compute client-side in one tap and are excluded from
@@ -225,13 +230,14 @@ export default function FitTrackCaseStudy() {
                 session.
               </li>
               <li>
-                The app is server-rendered end to end, so pages load in under a
-                second even in a signal-free basement.
+                Server-rendered pages fetch dashboard data in parallel, while
+                cached static assets support repeat visits. Full offline workout
+                syncing is a future improvement.
               </li>
               <li>
                 A five-step AI plan generator turns your goal and schedule into
                 a complete program, with every exercise matched and reviewable
-                before it's saved.
+                before it&apos;s saved.
               </li>
             </ul>
             <p className="pt-2 text-lg font-normal text-stone-900 dark:text-white">
@@ -240,7 +246,7 @@ export default function FitTrackCaseStudy() {
             </p>
           </div>
           <div className="mt-10">
-            <Image className="rounded-xl" alt="" height={400} width={800} src={project.solution.image} />
+            <Image className="rounded-xl" alt="FitTrack mobile workout interface" height={400} width={800} src={project.solution.image} />
 
           </div>
         </section>
@@ -249,71 +255,7 @@ export default function FitTrackCaseStudy() {
         <section id="features" className="scroll-mt-28">
           <SectionHeader num="04" label="Features" title="Things that just work" />
           <div className="space-y-10">
-            {[
-              {
-                title: "Live Workout Mode",
-                description:
-                  "Start a session, log your sets, and watch your volume build in real time. A set takes two taps during your rest period.",
-                technicalNote:
-                  "All three logging modes share a single useSessionStats hook, deriving volume, set count, and time remaining from one state machine.",
-              },
-              {
-                title: "Smart Rest Timer",
-                description:
-                  "Starts automatically after every completed set, with custom durations per exercise, and keeps running even when you switch apps.",
-                technicalNote:
-                  "Built on a useRef-based interval to avoid stale closures, with background alerts via the Web Notifications API.",
-              },
-              {
-                title: "PR Detection Engine",
-                description:
-                  "Flags a new personal record, heavier weight or more reps at your max, the instant you complete a set.",
-                technicalNote:
-                  "O(1) lookups against a materialized ExerciseRecords collection using atomic $max and $set operations.",
-              },
-              {
-                title: "Progress Timeline",
-                description:
-                  "Per-exercise charts for max weight, estimated one-rep max, and total volume over time.",
-                technicalNote:
-                  "The Epley 1RM is computed only in Server Actions, and time range filters apply client-side after a single fetch.",
-              },
-              {
-                title: "Consistency Heatmap",
-                description:
-                  "A GitHub-style 52-week grid showing every training day at a glance, with streaks that keep you showing up.",
-                technicalNote:
-                  "Computed server-side from WorkoutLog timestamps, with sticky day labels and auto-scroll to the current week.",
-              },
-              {
-                title: "Warm-up Set Generator",
-                description:
-                  "Enter a working weight and get a rep and percentage based scheme in a single tap.",
-                technicalNote:
-                  "Runs entirely client-side with zero database calls, and the type system makes it impossible to persist warm-up sets.",
-              },
-              {
-                title: "Plan Designer & Adherence",
-                description:
-                  "Design multi-week training plans and see exactly how consistently you follow them.",
-                technicalNote:
-                  "Plans match completed sessions by date rather than foreign key, and adherence is completed over scheduled sessions per week.",
-              },
-              {
-                title: "AI Program Generator",
-                description:
-                  "A five-step guided form — goal, frequency, split, drag-and-drop day assignment, duration — turns a sentence into a complete periodized plan, with every exercise pre-matched and reviewable before anything is saved.",
-                technicalNote:
-                  "The LLM (Groq) returns tagged plain-text lines that a parser reconstructs into days, re-orders to the days you picked, and validates (day count, muscle tags, per-day assignment) before it's shown. A fuzzy token matcher maps AI exercise names to library exercises — immune to word order, typos, and equipment prefixes — and one-session-per-day vs stacked days follows from comparing session count to training days.",
-              },
-              {
-                title: "AI Cool-Down Guide",
-                description:
-                  "Finish a session and get an instant cool-down: 3–5 stretches for the muscles you just trained, each with a hold time to aim for.",
-                technicalNote:
-                  "The completion celebration posts the session's exercises and split to /api/workout-summary, where Groq returns the stretches. The result persists to the WorkoutLog so it's generated once and reappears on the dashboard.",
-              },
-            ].map((feature, i) => (
+            {project.productHighlights.map((feature, i) => (
               <div
                 key={feature.title}
                 className="border-t border-stone-200 dark:border-stone-800 pt-8"
@@ -335,14 +277,14 @@ export default function FitTrackCaseStudy() {
                   </span>
                   {feature.technicalNote}
                 </p>
-                {featureImages.get(feature.title) && (
+                {feature.image && (
                   <div className="mt-6 overflow-hidden rounded-xl border border-stone-200 dark:border-stone-800">
                     <Image
                       className="w-full h-auto"
                       alt={feature.title}
                       height={600}
                       width={1200}
-                      src={featureImages.get(feature.title)!}
+                      src={feature.image}
                     />
                   </div>
                 )}
@@ -431,7 +373,7 @@ export default function FitTrackCaseStudy() {
 
         {/* 06 Performance */}
         <section id="performance" className="scroll-mt-28">
-          <SectionHeader num="06" label="Performance" title="Speed by design" />
+          <SectionHeader num="06" label="Performance" title="Built around the training session" />
           <div className="grid grid-cols-2 md:grid-cols-3 gap-px overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-200 dark:bg-stone-800">
             {performance.map((m) => (
               <div
@@ -558,11 +500,11 @@ export default function FitTrackCaseStudy() {
           </h2>
           <div className="space-y-2">
             <Link
-              href="/projects/portfolio-redesign"
+              href="/projects/mindrop"
               className="group flex items-baseline justify-between gap-6 border-t border-stone-200 dark:border-stone-800 py-6"
             >
               <span className="font-sans text-xl md:text-2xl font-semibold tracking-[-0.02em] text-stone-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                Conversational Developer Portfolio
+                Mindrop — Your Second Brain
               </span>
               <ExternalLink className="h-5 w-5 shrink-0 text-stone-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors" />
             </Link>

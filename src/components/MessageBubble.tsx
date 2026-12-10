@@ -2,9 +2,7 @@
 
 import { Fragment } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { User, Sparkles } from "lucide-react";
-import clsx from "clsx";
+import { Sparkles } from "lucide-react";
 import { useChat } from "@/context/ChatContext";
 
 export type MessageType = "user" | "assistant";
@@ -13,6 +11,7 @@ export interface Message {
   id: string;
   type: MessageType;
   content: React.ReactNode;
+  status?: "error" | "stopped";
 }
 
 function InlineText({ text }: { text: string }) {
@@ -23,7 +22,7 @@ function InlineText({ text }: { text: string }) {
         i % 2 === 1 ? (
           <code
             key={i}
-            className="rounded bg-stone-100 dark:bg-stone-800 px-1.5 py-0.5 font-mono text-[0.85em] text-emerald-700 dark:text-emerald-400"
+            className="chat-inline-code"
           >
             {part}
           </code>
@@ -44,7 +43,7 @@ function LinkAndBold({ text }: { text: string }) {
         if (i % 3 === 1) {
           const href = linkParts[i + 1];
           const className =
-            "text-emerald-600 dark:text-emerald-400 underline underline-offset-2 break-all font-medium";
+            "chat-inline-link";
           return href.startsWith("/") ? (
             <Link
               key={i}
@@ -79,7 +78,7 @@ function BoldText({ text }: { text: string }) {
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <strong key={i} className="font-semibold text-stone-900 dark:text-white">
+          <strong key={i} className="chat-text-strong">
             {part}
           </strong>
         ) : (
@@ -99,10 +98,10 @@ function ChatText({ text }: { text: string }) {
   const flushList = () => {
     if (list.length > 0) {
       blocks.push(
-        <ul key={blocks.length} className="space-y-1.5 pl-1">
+        <ul key={blocks.length} className="chat-text-list">
           {list.map((item, i) => (
             <li key={i} className="flex gap-2">
-              <span className="text-emerald-600 dark:text-emerald-400 select-none">•</span>
+              <span className="chat-list-marker">•</span>
               <span>
                 <InlineText text={item} />
               </span>
@@ -119,7 +118,7 @@ function ChatText({ text }: { text: string }) {
       blocks.push(
         <pre
           key={blocks.length}
-          className="overflow-x-auto rounded-lg bg-stone-100 dark:bg-stone-800/70 px-3 py-2.5 font-mono text-xs leading-relaxed text-stone-700 dark:text-stone-300"
+          className="chat-code"
         >
           {codeBlock.join("\n")}
         </pre>
@@ -153,7 +152,7 @@ function ChatText({ text }: { text: string }) {
       flushList();
       blocks.push(
         <p key={blocks.length} className="flex gap-2">
-          <span className="text-stone-500 dark:text-stone-500 select-none">
+          <span className="chat-list-marker">
             {trimmed.match(/^\d+/)?.[0]}.
           </span>
           <span>
@@ -166,7 +165,7 @@ function ChatText({ text }: { text: string }) {
       blocks.push(
         <p
           key={blocks.length}
-          className="border-l-2 border-emerald-500 pl-3 text-stone-500 dark:text-stone-400 italic"
+          className="chat-quote"
         >
           <InlineText text={trimmed.replace(/^>\s*/, "")} />
         </p>
@@ -180,8 +179,8 @@ function ChatText({ text }: { text: string }) {
           key={blocks.length}
           className={
             level <= 2
-              ? "font-sans text-base font-semibold text-stone-900 dark:text-white"
-              : "font-sans text-sm font-semibold text-stone-900 dark:text-white"
+              ? "chat-text-heading"
+              : "chat-text-heading"
           }
         >
           <InlineText text={heading} />
@@ -203,44 +202,26 @@ function ChatText({ text }: { text: string }) {
   flushCode();
 
   return (
-    <div className="space-y-3 text-stone-700 dark:text-stone-300 leading-relaxed">
+    <div className="chat-richtext">
       {blocks}
     </div>
   );
 }
 
-export default function MessageBubble({ message }: { message: Message }) {
+export default function MessageBubble({ message, isStreaming = false }: { message: Message; isStreaming?: boolean }) {
   const isUser = message.type === "user";
+  const empty = typeof message.content === "string" && !message.content.trim();
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
-      className={clsx(
-        "flex w-full px-4 sm:px-6 py-5",
-        isUser ? "bg-transparent" : "bg-transparent"
-      )}
-    >
-      <div className="flex w-full gap-4">
-        <div
-          className={clsx(
-            "flex h-7 w-7 shrink-0 items-center justify-center rounded border",
-            isUser
-              ? "bg-stone-100 border-stone-200 dark:bg-stone-800 dark:border-stone-700 text-stone-500"
-              : "bg-emerald-50 border-emerald-100 dark:bg-emerald-950/30 dark:border-emerald-900/50 text-emerald-600 dark:text-emerald-500"
-          )}
-        >
-          {isUser ? <User size={14} /> : <Sparkles size={14} />}
-        </div>
-        <div className="flex-1 space-y-3 overflow-hidden pt-0.5 text-sm">
-          {typeof message.content === "string" ? (
-            <ChatText text={message.content} />
-          ) : (
-            message.content
-          )}
-        </div>
+    <div className={`chat-message ${isUser ? "chat-message-user" : "chat-message-assistant"}${message.status === "error" ? " chat-message-error" : ""}`}>
+      <div className="chat-message-label">{!isUser && <Sparkles size={12} aria-hidden="true" />}{isUser ? "You" : "Lokesh’s AI"}</div>
+      <div className="chat-message-body">
+        {empty && isStreaming ? (
+          <div className="chat-thinking" role="status"><span aria-hidden="true"><i /><i /><i /></span>Thinking it through…</div>
+        ) : isUser ? <p className="chat-user-text">{message.content}</p> : typeof message.content === "string" ? <ChatText text={message.content} /> : message.content}
       </div>
-    </motion.div>
+      {isStreaming && !empty && <span className="chat-stream-label" role="status">Writing a reply…</span>}
+      {message.status === "stopped" && !empty && <span className="chat-stream-label">Response stopped</span>}
+    </div>
   );
 }
